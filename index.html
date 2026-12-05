@@ -27,13 +27,13 @@
                     <!-- <button onclick="changeLesson('lesson3')" id="lesson3-btn" class="lesson-btn">第三課</button>
                     <button onclick="changeLesson('lesson4')" id="lesson4-btn" class="lesson-btn">第四課</button> -->
                     <button onclick="changeLesson('lesson5')" id="lesson5-btn" class="lesson-btn">第五課</button>
-                    <!-- <button onclick="changeLesson('lesson6')" id="lesson6-btn" class="lesson-btn">第六課</button> -->
+                    <button onclick="changeLesson('lesson6')" id="lesson6-btn" class="lesson-btn">第六課</button>
                     <button onclick="changeLesson('mixed')" id="mixed-btn" class="lesson-btn">綜合 (5+6課)</button>
                 </div>
                 <!-- 模式切換按鈕 -->
                 <div class="tabs">
                     <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn active">✍️ 測驗模式</button>
-                    <button onclick="switchTab('review')" id="tab-review" class="tab-btn">📖 單字總複習</button>
+                    <button onclick="switchTab('review')" id="tab-review" class="tab-btn ">📖 單字總複習</button>
                     
                    
                 </div>
@@ -135,7 +135,7 @@
 
         <div id="section-review" class="card hidden">
             <h2 id="review-title" style="margin-bottom:4px; text-align:left;">第五冊 單字複習</h2>
-            <!-- <p class="desc" style="text-align:left; margin-bottom:16px;">完整收錄本課核心單字，可透過搜尋欄快速查找。</p> -->
+            
             <input type="text" id="vocab-search" oninput="filterVocabList()" placeholder="搜尋英文單字或中文意思..." class="search-input">
             
             <div class="table-container">
@@ -252,7 +252,8 @@ function speakWord(text) {
                                 //...lessonsData.lesson2, 
                             //  ...lessonsData.lesson3, 
                             //  ...lessonsData.lesson4
-                             ...lessonsData.lesson5
+                             ...lessonsData.lesson5,
+                             ...lessonsData.lesson6
                         
                             
                             ];
@@ -278,7 +279,7 @@ function speakWord(text) {
             // document.getElementById('lesson3-btn').className = lessonKey === 'lesson3' ? 'lesson-btn active' : 'lesson-btn';
             // document.getElementById('lesson4-btn').className = lessonKey === 'lesson4' ? 'lesson-btn active' : 'lesson-btn';
             document.getElementById('lesson5-btn').className = lessonKey === 'lesson5' ? 'lesson-btn active' : 'lesson-btn';
-            // document.getElementById('lesson6-btn').className = lessonKey === 'lesson6' ? 'lesson-btn active' : 'lesson-btn';
+            document.getElementById('lesson6-btn').className = lessonKey === 'lesson6' ? 'lesson-btn active' : 'lesson-btn';
             document.getElementById('mixed-btn').className = lessonKey === 'mixed' ? 'lesson-btn active' : 'lesson-btn';
 
             const lessonNames = {
@@ -287,6 +288,7 @@ function speakWord(text) {
                 // lesson3: "第五冊 第三課",
                 // lesson4: "第五冊 第四課",
                 lesson5: "第五冊 第五課",
+                lesson6: "第五冊 第六課",
                 // mixed: "第五冊 綜合 (1+2課)"           
                 // mixed: "第五冊 綜合 (3+4課)"
                 mixed: "第五冊 綜合 (5+6課)"
@@ -319,6 +321,7 @@ function speakWord(text) {
                 secReview.classList.remove('hidden');
                 secQuiz.classList.add('hidden');
                 renderVocabTable(vocabList);
+                changeLesson(currentLessonKey);
             }
         }
 
@@ -600,6 +603,9 @@ function speakWord(text) {
             // 確保回到首頁時解除手機版的隱藏狀態
             document.body.classList.remove('quiz-running');
         }
+
+
+        changeLesson(currentLessonKey);
     </script>
 </body>
 </html>

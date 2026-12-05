@@ -155,14 +155,46 @@ const lessonsData = {
   { word: "school fair", phonetic: "[`skul ˌfɛr]", meaning: "n. 園遊會" },
   { word: "fulfill", phonetic: "[fʊl`fɪl]", meaning: "v. 執行；實踐" },
   { word: "pop", phonetic: "[pɑp]", meaning: "v. 爆開" }
+          ],
+            lesson6 : [
+  { word: "usual", phonetic: "[`juʒʊəl]", meaning: "adj. 通常的" },
+  { word: "below", phonetic: "[bə`lo]", meaning: "adv. 在下面；prep. 在……的下面；低於" },
+  { word: "appear", phonetic: "[ə`pɪr]", meaning: "v. 似乎；出現" },
+  { word: "cent", phonetic: "[sɛnt]", meaning: "n. 分（金錢單位）" },
+  { word: "cheat", phonetic: "[tʃit]", meaning: "v. 欺騙；作弊" },
+  { word: "waste", phonetic: "[west]", meaning: "v. & n. 浪費" },
+  { word: "pound (=lb)", phonetic: "[paʊnd]", meaning: "n. 磅" },
+  { word: "peach", phonetic: "[pitʃ]", meaning: "n. 桃子" },
+  { word: "pear", phonetic: "[pɛr]", meaning: "n. 梨子" },
+  { word: "lemon", phonetic: "[`lɛmən]", meaning: "n. 檸檬" },
+  { word: "tomato", phonetic: "[tə`meto]", meaning: "n. 番茄（tomatoes [tə`metoz] 為複數形）" },
+  { word: "pin", phonetic: "[pɪn]", meaning: "n. 大頭針；別針" },
+  { word: "superglue", phonetic: "[`supɚˌɡlu]", meaning: "n. 三秒膠" },
+  { word: "paste", phonetic: "[pest]", meaning: "n. 漿糊；v. 黏貼" },
+  { word: "jump rope", phonetic: "[`dʒʌmp ˌrop]", meaning: "n. & v. 跳繩" },
+  { word: "marker", phonetic: "[`mɑrkɚ]", meaning: "n. 麥克筆" },
+  { word: "paint", phonetic: "[pent]", meaning: "n. 顏料；油漆；v. （用顏料）畫" },
+  { word: "total", phonetic: "[`totl]", meaning: "n. & adj. 總數（的）" },
+  { word: "product", phonetic: "[`prɑdəkt]", meaning: "n. 產品" },
+  { word: "sample", phonetic: "[`sæmpl]", meaning: "n. 樣品" },
+  { word: "honey", phonetic: "[`hʌnɪ]", meaning: "n. 蜂蜜" },
+  { word: "centimeter (=cm)", phonetic: "[`sɛntəˌmitɚ]", meaning: "n. 公分" },
+  { word: "height", phonetic: "[haɪt]", meaning: "n. 高度" },
+  { word: "therefore", phonetic: "[`ðɛrˌfor]", meaning: "adv. 因此" },
+  { word: "shopkeeper", phonetic: "[`ʃɑpˌkipɚ]", meaning: "n. 店主" },
+  { word: "come to think of it", phonetic: "[ˌkʌm tə `θɪŋk əv ɪt]", meaning: "phr. 這樣一想" },
+  { word: "level", phonetic: "[`lɛvl]", meaning: "n. 高度；程度" },
+  { word: "sight", phonetic: "[saɪt]", meaning: "n. 所見之物" }
 ]
         };
 
 
 
-    lessonsData.mixed = [...lessonsData.lesson5];
+    lessonsData.mixed = [...lessonsData.lesson5, 
+                         ...lessonsData.lesson6
+                        ];
 
-    // , ...lessonsData.lesson6
+    // 
       
   
 
