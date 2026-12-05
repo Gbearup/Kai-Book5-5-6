@@ -16,7 +16,7 @@
                 </div>
                 <div class="logo-title">
                     <h1>國中B5英文單字測驗</h1>
-                    <p id="current-lesson-subtitle">第五冊U3-U4單字 (含音效)</p>
+                    <p id="current-lesson-subtitle">第五冊U4-U5單字</p>
                 </div>
             </div>
             <div class="header-nav" id="tab-menu">
@@ -24,9 +24,11 @@
                 <div class="lesson-group">
                     <!-- <button onclick="changeLesson('lesson1')" id="lesson1-btn" class="lesson-btn active">第一課</button> -->
                     <!-- <button onclick="changeLesson('lesson2')" id="lesson2-btn" class="lesson-btn">第二課</button> -->
-                    <button onclick="changeLesson('lesson3')" id="lesson3-btn" class="lesson-btn">第三課</button>
-                    <button onclick="changeLesson('lesson4')" id="lesson4-btn" class="lesson-btn">第四課</button>
-                    <button onclick="changeLesson('mixed')" id="mixed-btn" class="lesson-btn">綜合 (3+4課)</button>
+                    <!-- <button onclick="changeLesson('lesson3')" id="lesson3-btn" class="lesson-btn">第三課</button>
+                    <button onclick="changeLesson('lesson4')" id="lesson4-btn" class="lesson-btn">第四課</button> -->
+                    <button onclick="changeLesson('lesson5')" id="lesson5-btn" class="lesson-btn">第五課</button>
+                    <!-- <button onclick="changeLesson('lesson6')" id="lesson6-btn" class="lesson-btn">第六課</button> -->
+                    <button onclick="changeLesson('mixed')" id="mixed-btn" class="lesson-btn">綜合 (5+6課)</button>
                 </div>
                 <!-- 模式切換按鈕 -->
                 <div class="tabs">
@@ -38,8 +40,8 @@
 
                 <div class="tabs">
                     <button onclick="location.href='index_whole.html'" class="tab-btn">📚 1-4冊</button>
-                    <button onclick="location.href='B5L4-sentences.html'" class="tab-btn">📚 第5冊L4句子</button>
-                    <button onclick="location.href='TestPaperWords.html'" class="tab-btn">📚 測驗卷單字</button>
+                    <!-- <button onclick="location.href='B5L4-sentences.html'" class="tab-btn">📚 第5冊L4句子</button> -->
+                    <!-- <button onclick="location.href='TestPaperWords.html'" class="tab-btn">📚 測驗卷單字</button> -->
 
                 </div>
             </div>
@@ -57,7 +59,7 @@
             <div id="welcome-screen" class="card">
                 <div class="welcome-icon">  <img src="quiz-icon.jfif" alt="測驗圖示" class="small-icon"> </div>
 
-                <h2 id="welcome-title">第五冊 第三課 單字測驗</h2>
+                <h2 id="welcome-title">第五冊 第五課 單字測驗</h2>
                 <!-- <p class="desc">請選擇測驗模式與題數：</p> -->
 
                 <div class="section-label">測驗模式</div>
@@ -248,13 +250,14 @@ function speakWord(text) {
         lessonsData.mixed = [
                                 // ...lessonsData.lesson1, 
                                 //...lessonsData.lesson2, 
-                             ...lessonsData.lesson3, 
-                             ...lessonsData.lesson4
+                            //  ...lessonsData.lesson3, 
+                            //  ...lessonsData.lesson4
+                             ...lessonsData.lesson5
                         
                             
                             ];
 
-        let currentLessonKey = 'lesson3';
+        let currentLessonKey = 'lesson5';
         let vocabList = lessonsData[currentLessonKey];
 
         let selectedMode = 'choice';
@@ -272,17 +275,21 @@ function speakWord(text) {
             // 切換按鈕樣式
             // document.getElementById('lesson1-btn').className = lessonKey === 'lesson1' ? 'lesson-btn active' : 'lesson-btn';
             // document.getElementById('lesson2-btn').className = lessonKey === 'lesson2' ? 'lesson-btn active' : 'lesson-btn';
-            document.getElementById('lesson3-btn').className = lessonKey === 'lesson3' ? 'lesson-btn active' : 'lesson-btn';
-            document.getElementById('lesson4-btn').className = lessonKey === 'lesson4' ? 'lesson-btn active' : 'lesson-btn';
+            // document.getElementById('lesson3-btn').className = lessonKey === 'lesson3' ? 'lesson-btn active' : 'lesson-btn';
+            // document.getElementById('lesson4-btn').className = lessonKey === 'lesson4' ? 'lesson-btn active' : 'lesson-btn';
+            document.getElementById('lesson5-btn').className = lessonKey === 'lesson5' ? 'lesson-btn active' : 'lesson-btn';
+            // document.getElementById('lesson6-btn').className = lessonKey === 'lesson6' ? 'lesson-btn active' : 'lesson-btn';
             document.getElementById('mixed-btn').className = lessonKey === 'mixed' ? 'lesson-btn active' : 'lesson-btn';
 
             const lessonNames = {
                 // lesson1: "第五冊 第一課",
                 // lesson2: "第五冊 第二課",
-                lesson3: "第五冊 第三課",
-                lesson4: "第五冊 第四課",
+                // lesson3: "第五冊 第三課",
+                // lesson4: "第五冊 第四課",
+                lesson5: "第五冊 第五課",
                 // mixed: "第五冊 綜合 (1+2課)"           
-                mixed: "第五冊 綜合 (3+4課)"
+                // mixed: "第五冊 綜合 (3+4課)"
+                mixed: "第五冊 綜合 (5+6課)"
             };
             
             document.getElementById('current-lesson-subtitle').innerText = `${lessonNames[lessonKey]}核心單字庫 (含音效)`;

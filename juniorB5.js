@@ -124,10 +124,45 @@ const lessonsData = {
   { word: "hope", phonetic: "[hop]", meaning: "v. & n. 希望" },
   { word: "allow", phonetic: "[ə`laʊ]", meaning: "v. 允許" },
   { word: "laugh at", phonetic: "[`læf æt]", meaning: "phr. 嘲笑" }
-            ]
+            ],
+
+
+            lesson5 : [
+  { word: "foreign", phonetic: "[`fɔrɪn]", meaning: "adj. 外國的" },
+  { word: "lollipop", phonetic: "[`lɑlɪˌpɑp]", meaning: "n. 棒棒糖" },
+  { word: "pink", phonetic: "[pɪŋk]", meaning: "n. & adj. 粉紅色(的)" },
+  { word: "purple", phonetic: "[`pɝpl]", meaning: "n. & adj. 紫色(的)" },
+  { word: "natural", phonetic: "[`nætʃərəl]", meaning: "adj. 天然的" },
+  { word: "center", phonetic: "[`sɛntɚ]", meaning: "n. 中心；中央" },
+  { word: "boss", phonetic: "[bɔs]", meaning: "n. 老闆" },
+  { word: "married", phonetic: "[`mærɪd]", meaning: "adj. 已婚的" },
+  { word: "-sounding", phonetic: "[`saʊndɪŋ]", meaning: "adj. 聽起來……的" },
+  { word: "have a sweet tooth", phonetic: "[`hæv ə ˌswit `tuθ]", meaning: "phr. 愛吃甜食" },
+  { word: "rise / rose / risen", phonetic: "[raɪz]", meaning: "n. & v. 上漲；升高" },
+  { word: "success", phonetic: "[sək`sɛs]", meaning: "n. 成功" },
+  { word: "mark", phonetic: "[mɑrk]", meaning: "n. 目標；標記" },
+  { word: "belong to", phonetic: "[bə`lɔŋ tə]", meaning: "phr. 屬於" },
+  { word: "grown-up", phonetic: "[`ɡronˌʌp]", meaning: "n. 大人；成年人" },
+  { word: "leader", phonetic: "[`lidɚ]", meaning: "n. 領導者" },
+  { word: "simple", phonetic: "[`sɪmpl]", meaning: "adj. 單純的；簡單的" },
+  { word: "repeat", phonetic: "[rɪ`pit]", meaning: "v. 重複；複誦" },
+  { word: "dentist", phonetic: "[`dɛntɪst]", meaning: "n. 牙醫" },
+  { word: "knowledge", phonetic: "[`nɑlɪdʒ]", meaning: "n. 知識" },
+  { word: "fail", phonetic: "[fel]", meaning: "v. 失敗；不及格" },
+  { word: "deal / dealt with", phonetic: "[`dil wɪð] / [`dɛlt wɪð]", meaning: "phr. 處理" },
+  { word: "club", phonetic: "[klʌb]", meaning: "n. 社團" },
+  { word: "popcorn", phonetic: "[`pɑpˌkɔrn]", meaning: "n. 爆米花" },
+  { word: "school fair", phonetic: "[`skul ˌfɛr]", meaning: "n. 園遊會" },
+  { word: "fulfill", phonetic: "[fʊl`fɪl]", meaning: "v. 執行；實踐" },
+  { word: "pop", phonetic: "[pɑp]", meaning: "v. 爆開" }
+]
         };
 
-    lessonsData.mixed = [...lessonsData.lesson3, ...lessonsData.lesson4];
+
+
+    lessonsData.mixed = [...lessonsData.lesson5];
+
+    // , ...lessonsData.lesson6
       
   
 

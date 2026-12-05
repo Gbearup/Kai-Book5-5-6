@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中生物錯題重測與複習題庫</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="bg-white/20 p-2 rounded-lg">
+                    <i class="fa-solid font-bold fa-dna text-xl text-emerald-100"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">國中生物錯題測驗系統</h1>
+                    <p class="text-xs text-emerald-100">第 7 回 (生殖) & 第 9 回 (演化與分類) 題庫</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 sm:space-x-4 text-sm font-medium">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white transition hover:bg-emerald-800">
+                    <i class="fa-solid fa-house mr-1"></i> 主頁儀表板
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500 transition">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> 開始測驗
+                </button>
+                <button onclick="switchTab('review')" id="nav-review" class="px-3 py-1.5 rounded-lg hover:bg-emerald-500 transition">
+                    <i class="fa-solid fa-book-open mr-1"></i> 全題解析
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6">
+
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="space-y-6">
+            <!-- Banner / Welcome -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl p-6 shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-emerald-700/50 text-emerald-100 text-xs px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider mb-2 inline-block">弱點突破特訓</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">生物複習考錯題專屬典藏庫</h2>
+                    <p class="text-emerald-50 text-sm sm:text-base leading-relaxed">
+                        針對考卷中常見錯題（生殖、染色體、細胞分裂、基因、演化與生物分類）進行重點重測與解析說明，迅速掃除觀念盲點！
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-3">
+                        <button onclick="startCustomQuiz('wrong')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-5 py-2.5 rounded-xl shadow transition transform hover:-translate-y-0.5 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-2"></i> 重測考卷劃記錯題 (<span id="dash-wrong-count">0</span>題)
+                        </button>
+                        <button onclick="startCustomQuiz('all')" class="bg-white hover:bg-slate-100 text-emerald-800 font-bold px-5 py-2.5 rounded-xl shadow transition transform hover:-translate-y-0.5 flex items-center">
+                            <i class="fa-solid fa-play mr-2"></i> 挑戰全卷題庫
+                        </button>
+                    </div>
+                </div>
+                <!-- Background decorative icon -->
+                <i class="fa-solid fa-microscope absolute -right-6 -bottom-8 text-white/10 text-9xl"></i>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-blue-100 text-blue-600 rounded-lg">
+                        <i class="fa-solid fa-list-check text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">總測驗題數</div>
+                        <div class="text-2xl font-bold text-slate-800" id="stat-total-q">0</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-rose-100 text-rose-600 rounded-lg">
+                        <i class="fa-solid fa-circle-xmark text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">試卷原本劃錯</div>
+                        <div class="text-2xl font-bold text-rose-600" id="stat-orig-wrong">0</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-emerald-100 text-emerald-600 rounded-lg">
+                        <i class="fa-solid fa-bullseye text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">練習平均正確率</div>
+                        <div class="text-2xl font-bold text-emerald-600" id="stat-accuracy">0%</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-3">
+                    <div class="p-3 bg-amber-100 text-amber-600 rounded-lg">
+                        <i class="fa-solid fa-trophy text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium">已完成測驗數</div>
+                        <div class="text-2xl font-bold text-slate-800" id="stat-attempts">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic Selector Cards -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center">
+                    <i class="fa-solid fa-folder-open text-emerald-600 mr-2"></i> 按單元單獨練考
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="topic-cards-container">
+                    <!-- Dynamic topic cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- Quiz Controls Header -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md" id="quiz-topic-label">全範圍</span>
+                    <h2 class="text-lg font-bold text-slate-800 mt-1">問題 <span id="quiz-current-num">1</span> / <span id="quiz-total-num">10</span></h2>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div class="text-right">
+                        <div class="text-xs text-slate-500">目前得分</div>
+                        <div class="text-lg font-extrabold text-emerald-600" id="quiz-live-score">0</div>
+                    </div>
+                    <button onclick="confirmExitQuiz()" class="text-slate-400 hover:text-slate-600 p-2 text-lg">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 relative">
+                <!-- Tag indicator -->
+                <div class="flex items-center justify-between mb-4">
+                    <span id="quiz-q-source" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">考卷題號</span>
+                    <button id="btn-bookmark" onclick="toggleBookmarkCurrent()" class="text-slate-300 hover:text-amber-400 text-lg transition">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </button>
+                </div>
+
+                <!-- Question Text -->
+                <div class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed mb-6" id="quiz-question-text">
+                    題目載入中...
+                </div>
+
+                <!-- Optional SVG Diagram Container (if applicable) -->
+                <div id="quiz-diagram-container" class="mb-6 hidden justify-center bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <!-- Diagram inserted via JS -->
+                </div>
+
+                <!-- Answer Options -->
+                <div class="space-y-3" id="quiz-options-container">
+                    <!-- Options generated dynamically -->
+                </div>
+
+                <!-- Immediate Feedback Section -->
+                <div id="quiz-explanation-box" class="mt-6 p-4 rounded-xl hidden border">
+                    <div class="flex items-center space-x-2 font-bold mb-1" id="quiz-feedback-title">
+                        <!-- Correct/Incorrect badge -->
+                    </div>
+                    <div class="text-sm text-slate-700 leading-relaxed" id="quiz-explanation-text">
+                        <!-- Detailed Explanation -->
+                    </div>
+                </div>
+
+                <!-- Next / Submit Button -->
+                <div class="mt-6 flex justify-end">
+                    <button id="btn-next-q" onclick="nextQuestion()" disabled class="bg-emerald-600 opacity-50 cursor-not-allowed hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+                        下一題 <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT SUMMARY VIEW -->
+        <section id="view-result" class="hidden max-w-2xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 text-center">
+                <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl mb-4">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-1">測驗完成！</h2>
+                <p class="text-sm text-slate-500 mb-6">以下是您本次練考的複習成果與分析</p>
+
+                <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6">
+                    <div>
+                        <div class="text-xs text-slate-500">答對題數</div>
+                        <div class="text-xl font-bold text-emerald-600" id="res-correct-count">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500">答錯題數</div>
+                        <div class="text-xl font-bold text-rose-500" id="res-wrong-count">0</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500">正確率</div>
+                        <div class="text-xl font-bold text-blue-600" id="res-accuracy-pct">0%</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="startCustomQuiz('wrong')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl shadow transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> 再試一次錯題
+                    </button>
+                    <button onclick="switchTab('dashboard')" class="bg-slate-700 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl shadow transition">
+                        <i class="fa-solid fa-house mr-1"></i> 回主畫面
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEW VIEW -->
+        <section id="view-review" class="hidden space-y-6">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between md:items-center gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">全部考卷題庫與詳細解析</h2>
+                    <p class="text-xs text-slate-500">可隨時篩選題目並隨時查看考卷正確觀念與圖解</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <select id="review-filter-topic" onchange="renderReviewList()" class="bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="all">所有主題類別</option>
+                        <option value="細胞與染色體">細胞與染色體</option>
+                        <option value="生殖方式">生殖方式</option>
+                        <option value="人類與動物生殖">人類與動物生殖</option>
+                        <option value="演化與親緣">演化與親緣關係</option>
+                        <option value="生物分類與學名">生物分類與學名</option>
+                    </select>
+
+                    <select id="review-filter-wrong" onchange="renderReviewList()" class="bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="all">顯示所有題目</option>
+                        <option value="orig_wrong">僅顯示考卷劃記錯題</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-4" id="review-list-container">
+                <!-- Dynamic cards -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            國中生物第 7 & 9 回複習考錯題專用集 • 數位測驗系統
+        </div>
+    </footer>
+
+    <!-- SCRIPT SECTION -->
+    <script>
+        // QUESTION DATABASE reconstructed directly from test papers 7 & 9
+        const questionBank = [
+            {
+                id: "7-01",
+                exam: "第7回",
+                examNo: "第1題",
+                topic: "細胞與染色體",
+                question: "某動物有甲、乙兩種細胞，其染色體分別如圖所示。下列關於兩種細胞的敘述，何者正確？（甲：2n成對同源染色體，乙：n單套染色體）",
+                options: [
+                    "甲染色體套數是乙的兩倍",
+                    "甲、乙都可以進行減數分裂",
+                    "甲、乙均均勻分布在此動物體各部位",
+                    "甲、乙中都有成對的同源染色體"
+                ],
+                answer: 0,
+                origWrong: true,
+                userExamAns: "A", // Correct answer is A
+                explanation: "甲為體細胞（二倍數 $2n$），乙為性細胞/精卵（單倍數 $n$）。因此甲的染色體套數為乙的兩倍 ($2n = 2 \times n$)。減數分裂僅發生於產生配子時；配子細胞(乙)不含成對的同源染色體。"
+            },
+            {
+                id: "7-02",
+                exam: "第7回",
+                examNo: "第2題",
+                topic: "生殖方式",
+                question: "小佑最愛吃阿公家的柚子，他想種出和阿公家一樣又大又甜的柚子，最適合用下列哪一個構造來繁殖？",
+                options: [
+                    "一個果實",
+                    "一粒種子",
+                    "一段枝條",
+                    "一些果皮"
+                ],
+                answer: 2,
+                origWrong: true,
+                userExamAns: "C",
+                explanation: "種子為有性生殖產物，會有基因重組合，性狀可能改變；「一段枝條」採取營養器官繁殖（無性生殖），能完整保留母株又大又甜優良性狀。"
+            },
+            {
+                id: "7-04",
+                exam: "第7回",
+                examNo: "第4題",
+                topic: "生殖方式",
+                question: "一般開花植物行有性生殖時，須經過下列步驟：甲.受精；乙.授粉；丙.新個體萌芽；丁.形成種子；戊.長出花粉管。請排列正確順序？",
+                options: [
+                    "甲乙丁戊丙",
+                    "乙戊甲丁丙",
+                    "丁戊甲乙丙",
+                    "乙戊甲丙丁"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "開花植物有性生殖順序：乙.授粉（花粉落到柱頭） $\rightarrow$ 戊.長出花粉管送到子房 $\rightarrow$ 甲.精卵受精 $\rightarrow$ 丁.胚珠形成種子 $\rightarrow$ 丙.種子萌芽成長。"
+            },
+            {
+                id: "7-05",
+                exam: "第7回",
+                examNo: "第5題",
+                topic: "生殖方式",
+                question: "對種子植物的有性生殖而言，花粉管的形成有何意義？",
+                options: [
+                    "不需媒介而能將花粉送到雌蕊柱頭上",
+                    "可吸引昆蟲前來協助傳粉",
+                    "能將種子散播到遠處",
+                    "不須以水為媒介而能將精細胞送到胚珠中與卵受精"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "花粉管的演化使開花植物的精細胞可直接通過花粉管抵達胚珠，不再受限於水分傳送精子，完全適應陸地環境生殖。"
+            },
+            {
+                id: "7-06",
+                exam: "第7回",
+                examNo: "第6題",
+                topic: "人類與動物生殖",
+                question: "右圖為女性生殖系統，試問下列敘述何者錯誤？（甲：卵巢、乙：輸卵管、丙：子宮、丁：陰道）",
+                options: [
+                    "甲為分泌雌性激素的腺體",
+                    "乙為精卵結合的位置（受精處）",
+                    "丙為形成卵的構造",
+                    "丁為胎兒自然產出的通道"
+                ],
+                answer: 2,
+                origWrong: true,
+                userExamAns: "C",
+                explanation: "卵細胞是在甲（卵巢）中成熟產生的；丙為「子宮」，是胚胎著床與胎兒發育成長的場所。"
+            },
+            {
+                id: "7-08",
+                exam: "第7回",
+                examNo: "第8題",
+                topic: "生殖方式",
+                question: "下列何者無法獨立發育成一個個體？",
+                options: [
+                    "半隻渦蟲",
+                    "一個未受精的卵細胞",
+                    "一段蕃薯枝條",
+                    "一粒綠豆"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "未受精的卵細胞為單倍數配子($n$)，通常無法單獨進行細胞分裂發育為個體（非孤雌生殖物種）；渦蟲可斷裂生殖、蕃薯可營養器官繁殖、綠豆為種子皆可長成個體。"
+            },
+            {
+                id: "7-09",
+                exam: "第7回",
+                examNo: "第9題",
+                topic: "細胞與染色體",
+                question: "某株植物葉肉細胞的核內染色體數目為 8 對 (16條)，若該植物因照射X光產生突變，使個體產生配子時進行減數分裂，則其配子染色體數目應為多少？",
+                options: [
+                    "4條",
+                    "8條",
+                    "16條",
+                    "32條"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "體細胞含有 8 對（16條）染色體，經過減數分裂後，配子（精細胞或卵細胞）染色體數目減半，不分對，共包含 8 條染色體。"
+            },
+            {
+                id: "7-10",
+                exam: "第7回",
+                examNo: "第10題",
+                topic: "細胞與染色體",
+                question: "若有一個細胞內含染色體 4 對，經過三次細胞分裂可產生 X 個細胞，每個細胞有 Y 條染色體，則 X - Y 的結果為何？",
+                options: [
+                    "16",
+                    "8",
+                    "4",
+                    "0"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "1個細胞經3次細胞分裂：細胞數 $X = 2^3 = 8$ 個；細胞分裂產生的體細胞染色體條數不變（4對=8條），故 $Y = 8$ 條。 $X - Y = 8 - 8 = 0$。"
+            },
+            {
+                id: "7-11",
+                exam: "第7回",
+                examNo: "第11題",
+                topic: "人類與動物生殖",
+                question: "藉由交配行為將精子送入雌性動物體內與卵結合，稱為體內受精。下列哪一種動物的生殖方式是屬於此種方式？",
+                options: [
+                    "獨角仙",
+                    "鯉魚",
+                    "珊瑚",
+                    "青蛙"
+                ],
+                answer: 0,
+                origWrong: true,
+                userExamAns: "A",
+                explanation: "昆蟲類（如獨角仙）為陸生無脊椎動物，採用「體內受精」；鯉魚、珊瑚、青蛙皆在水中進行「體外受精」。"
+            },
+            {
+                id: "7-12",
+                exam: "第7回",
+                examNo: "第12題",
+                topic: "生殖方式",
+                question: "某實驗室飼養渦蟲進行實驗，將渦蟲甲用切割為兩片段，一段時間後片段各自長成完整的渦蟲乙和渦蟲丙，則下列敘述何者正確？",
+                options: [
+                    "此過程為有性生殖",
+                    "此過程為斷裂生殖",
+                    "甲細胞的染色體套數為乙、丙的兩倍",
+                    "甲、乙、丙三者細胞內遺傳物質組合差異極大"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "渦蟲切割重生成個體屬於「無性生殖」中的「斷裂生殖」，過程僅進行細胞分裂，因此甲、乙、丙的染色體套數與遺傳物質完全相同。"
+            },
+            {
+                id: "7-17",
+                exam: "第7回",
+                examNo: "第17題",
+                topic: "人類與動物生殖",
+                question: "有關胎生與卵生的比較，下列何者錯誤？",
+                options: [
+                    "胎生受精卵在母體內發育；卵生在母體外發育",
+                    "胎生養分由母體供給；卵生養分由卵黃本身供給",
+                    "胎生卵較小；卵生卵較大",
+                    "哺乳類均為胎生；鳥類均為卵生"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "並非所有哺乳類均為胎生！例如鴨嘴獸與針鼴即屬於「卵生」的單孔目哺乳動物。"
+            },
+            {
+                id: "7-20",
+                exam: "第7回",
+                examNo: "第20題",
+                topic: "細胞與染色體",
+                question: "果蠅複眼的細胞核中有 4 對染色體，則其體細胞及卵細胞的細胞核內，分別有多少條染色體？",
+                options: [
+                    "4對 ； 4條不成對",
+                    "8條不成對 ； 2對",
+                    "4對 ； 3條不成對",
+                    "4對 ； 2對"
+                ],
+                answer: 0,
+                origWrong: true,
+                userExamAns: "A",
+                explanation: "體細胞含成對染色體 $\rightarrow 4$ 對（共8條）；卵細胞經減數分裂後染色體減半且不成對 $\rightarrow 4$ 條不成對。"
+            },
+            {
+                id: "7-28",
+                exam: "第7回",
+                examNo: "第28題",
+                topic: "細胞與染色體",
+                question: "同源染色體可能成對出現於下列何種細胞中？",
+                options: [
+                    "人類成熟的紅血球",
+                    "精子",
+                    "卵",
+                    "肌肉細胞"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "肌肉細胞屬於一般體細胞($2n$)，具有成對的同源染色體；精子與卵為配子($n$)無成對同源染色體；人類成熟紅血球無細胞核。"
+            },
+            {
+                id: "7-29",
+                exam: "第7回",
+                examNo: "第29題",
+                topic: "細胞與染色體",
+                question: "精子形成的過程（減數分裂）：甲.染色體複製；乙.同源染色體分離；丙.同源染色體配對；丁.聯會後細胞分裂；戊.複製染色體分離。按先後順序排列何者正確？",
+                options: [
+                    "戊甲丁乙丙",
+                    "丙甲戊乙丁",
+                    "甲丙乙戊",
+                    "丁丙甲乙戊"
+                ],
+                answer: 2,
+                origWrong: true,
+                userExamAns: "C",
+                explanation: "減數分裂步驟：甲.染色體複製 $\rightarrow$ 丙.同源染色體配對排列 $\rightarrow$ 乙.第一次分裂（同源染色體分離） $\rightarrow$ 戊.第二次分裂（姊妹染色單體分離/複製染色體分離）。"
+            },
+            {
+                id: "9-01",
+                exam: "第9回",
+                examNo: "第1題",
+                topic: "生物分類與學名",
+                question: "甲動物屬於脊索動物門、哺乳綱，其學名為 Felis domesticus。已知乙動物與甲動物同屬，則下列關於乙動物的敘述，何者錯誤？",
+                options: [
+                    "屬於動物界",
+                    "屬於哺乳綱",
+                    "屬名為 Felis",
+                    "種小名為 domesticus"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "同屬代表界、門、綱、目、科、屬均相同（皆為 Felis）；但不同物種的種小名(domesticus)會不同。"
+            },
+            {
+                id: "9-02",
+                exam: "第9回",
+                examNo: "第2題",
+                topic: "演化與親緣",
+                question: "關於地球上生物演化方向的敘述，下列何者錯誤？",
+                options: [
+                    "由構造簡單演化為構造複雜",
+                    "由體型小演化為體型巨大",
+                    "由原核生物演化出真核生物",
+                    "由單細胞生物演化出多細胞生物"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "演化方向並非一味追求「體型巨大」！適者生存，許多微小生物（如細菌、病毒）依然極具競爭力。"
+            },
+            {
+                id: "9-04",
+                exam: "第9回",
+                examNo: "第4題",
+                topic: "演化與親緣",
+                question: "民間故事白蛇傳中，白娘子由「爬蟲類」變成「人類」，此時她生理構造的轉變，由生物學觀點判斷，下列何者最合理？",
+                options: [
+                    "外溫動物變為內溫動物",
+                    "呼吸器官由皮膚變為肺",
+                    "體外受精變為體內受精",
+                    "脊椎動物變為無脊椎動物"
+                ],
+                answer: 0,
+                origWrong: true,
+                userExamAns: "A",
+                explanation: "爬蟲類為「外溫動物、體內受精、用肺呼吸」；人類（哺乳類）為「內溫動物、體內受精、用肺呼吸」。故最合理的轉變為外溫變內溫。"
+            },
+            {
+                id: "9-05",
+                exam: "第9回",
+                examNo: "第5題",
+                topic: "生物分類與學名",
+                question: "生物技術中常使用的大腸桿菌，關於這種細菌的特性，下列敘述何者錯誤？",
+                options: [
+                    "細胞內沒有由核膜包圍形成的細胞核",
+                    "在自然界中擔任生產者",
+                    "有細胞膜",
+                    "有遺傳物質"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "大腸桿菌屬於原核生物界，沒有葉綠素無法進行光合作用，在生態系中主要擔任「分解者」而非生產者。"
+            },
+            {
+                id: "9-11",
+                exam: "第9回",
+                examNo: "第11題",
+                topic: "演化與親緣",
+                question: "由地層中挖出的化石，最無法作出下列何項判斷？",
+                options: [
+                    "由化石外觀推測生物原本皮膚的顏色",
+                    "由牙齒形態推測生物的食性",
+                    "由化石特徵推測生物生存時的氣候",
+                    "由岩層中的化石種類推測岩層的形成年代"
+                ],
+                answer: 0,
+                origWrong: true,
+                userExamAns: "A",
+                explanation: "化石大多是由古生物硬組織（骨骼、牙齒、外殼）礦化形成，色素極難保存，因此「皮膚顏色」最無法直接推斷。"
+            },
+            {
+                id: "9-12",
+                exam: "第9回",
+                examNo: "第12題",
+                topic: "演化與親緣",
+                question: "關於生物呼吸器官的敘述，下列何者錯誤？",
+                options: [
+                    "蝌蚪的呼吸器官是鰓",
+                    "企鵝用肺呼吸",
+                    "青蛙用肺和皮膚呼吸",
+                    "海豚用鰓呼吸"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "海豚是「哺乳類」動物，雖然生活於海中，但仍使用「肺」進行呼吸，需要定期浮出水面換氣。"
+            },
+            {
+                id: "9-18",
+                exam: "第9回",
+                examNo: "第18題",
+                topic: "生物分類與學名",
+                question: "關於黴菌的敘述，下列哪些是正確的？甲.可進行光合作用；乙.屬於原核生物；丙.有些會引起生物體的疾病；丁.具有細胞壁；戊.藉種子繁殖。",
+                options: [
+                    "甲乙丙丁戊",
+                    "乙丙戊",
+                    "甲丁戊",
+                    "丙丁"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "黴菌屬於真菌界（真核生物），無葉綠體不能光合作用；具細胞壁；以「孢子」繁殖而非種子。因此只有丙（有些引發疾病）與丁（具細胞壁）正確。"
+            },
+            {
+                id: "9-19",
+                exam: "第9回",
+                examNo: "第19題",
+                topic: "演化與親緣",
+                question: "有關蝦子的敘述，下列何者正確？",
+                options: [
+                    "具有四對步足",
+                    "螯足主要是游水的功能",
+                    "殼會隨身體變大，不須脫殼",
+                    "和蟹的親緣關係較近，和章魚的親緣關係較遠"
+                ],
+                answer: 3,
+                origWrong: true,
+                userExamAns: "D",
+                explanation: "蝦子與螃蟹同屬節肢動物門甲殼綱（具5對步足、外骨骼須脫殼）；章魚屬於軟體動物門。故蝦與蟹親緣較近。"
+            },
+            {
+                id: "9-25",
+                exam: "第9回",
+                examNo: "第25題",
+                topic: "生物分類與學名",
+                question: "下列哪些生物在分類上屬於魚類？甲.鯊魚；乙.魷魚；丙.章魚；丁.鯨魚；戊.虱目魚。",
+                options: [
+                    "甲乙",
+                    "甲戊",
+                    "乙丙",
+                    "丁戊"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "甲.鯊魚（軟骨魚類）與戊.虱目魚（硬骨魚類）是真正魚類；魷魚與章魚為軟體動物，鯨魚為哺乳類。"
+            },
+            {
+                id: "9-35",
+                exam: "第9回",
+                examNo: "第35題",
+                topic: "生物分類與學名",
+                question: "若承嘉採到一種全株均白色的植物，該植物莖中維管束環狀排列、花瓣五瓣，則該植物可能與下列何者親緣關係最近？",
+                options: [
+                    "甲(地錢-苔蘚)",
+                    "丙(杜鵑-雙子葉)",
+                    "丁(二葉松-裸子)",
+                    "戊(台灣百合-單子葉)"
+                ],
+                answer: 1,
+                origWrong: true,
+                userExamAns: "B",
+                explanation: "維管束環狀排列且花瓣為五的倍數，屬於「雙子葉開花植物」。選項中丙（杜鵑）為雙子葉被子植物，親緣最近。"
+            }
+        ];
+
+        // State variables
+        let quizState = {
+            activeQuestions: [],
+            currentIndex: 0,
+            score: 0,
+            userAnswers: [],
+            isSubmitted: false,
+            bookmarks: JSON.parse(localStorage.getItem('bio_quiz_bookmarks') || '[]'),
+            quizHistory: JSON.parse(localStorage.getItem('bio_quiz_history') || '[]')
+        };
+
+        // Initialize App on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initDashboard();
+            updateStats();
+        });
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-review').classList.add('hidden');
+
+            document.getElementById('nav-dashboard').className = "px-3 py-1.5 rounded-lg hover:bg-emerald-500 transition";
+            document.getElementById('nav-quiz').className = "px-3 py-1.5 rounded-lg hover:bg-emerald-500 transition";
+            document.getElementById('nav-review').className = "px-3 py-1.5 rounded-lg hover:bg-emerald-500 transition";
+
+            if(tabName === 'dashboard') {
+                document.getElementById('view-dashboard').classList.remove('hidden');
+                document.getElementById('nav-dashboard').className = "px-3 py-1.5 rounded-lg bg-emerald-700 text-white transition hover:bg-emerald-800";
+                initDashboard();
+            } else if(tabName === 'quiz') {
+                document.getElementById('view-quiz').classList.remove('hidden');
+                document.getElementById('nav-quiz').className = "px-3 py-1.5 rounded-lg bg-emerald-700 text-white transition hover:bg-emerald-800";
+                if(quizState.activeQuestions.length === 0) {
+                    startCustomQuiz('all');
+                }
+            } else if(tabName === 'review') {
+                document.getElementById('view-review').classList.remove('hidden');
+                document.getElementById('nav-review').className = "px-3 py-1.5 rounded-lg bg-emerald-700 text-white transition hover:bg-emerald-800";
+                renderReviewList();
+            }
+        }
+
+        // Initialize Dashboard Topics & Stats
+        function initDashboard() {
+            const wrongCount = questionBank.filter(q => q.origWrong).length;
+            document.getElementById('dash-wrong-count').textContent = wrongCount;
+
+            // Generate topic cards
+            const topics = [...new Set(questionBank.map(q => q.topic))];
+            const container = document.getElementById('topic-cards-container');
+            container.innerHTML = '';
+
+            topics.forEach(topic => {
+                const topicQuestions = questionBank.filter(q => q.topic === topic);
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between";
+                card.onclick = () => startCustomQuiz('topic', topic);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">單元特訓</span>
+                            <span class="text-xs text-slate-400"><i class="fa-solid fa-file-lines"></i> ${topicQuestions.length} 題</span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">${topic}</h4>
+                        <p class="text-xs text-slate-500">針對【${topic}】重點考題強化訓練</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs font-semibold text-emerald-600">
+                        <span>開始測驗</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Update overall stats
+        function updateStats() {
+            document.getElementById('stat-total-q').textContent = questionBank.length;
+            document.getElementById('stat-orig-wrong').textContent = questionBank.filter(q => q.origWrong).length;
+            
+            const history = quizState.quizHistory;
+            document.getElementById('stat-attempts').textContent = history.length;
+
+            if(history.length > 0) {
+                const avg = Math.round(history.reduce((acc, h) => acc + h.pct, 0) / history.length);
+                document.getElementById('stat-accuracy').textContent = avg + '%';
+            } else {
+                document.getElementById('stat-accuracy').textContent = '0%';
+            }
+        }
+
+        // Start Quiz Engine
+        function startCustomQuiz(filterType, param = null) {
+            let questions = [];
+            let topicLabel = '全範圍題目';
+
+            if(filterType === 'wrong') {
+                questions = questionBank.filter(q => q.origWrong);
+                topicLabel = '考卷劃記錯題重測';
+            } else if(filterType === 'topic') {
+                questions = questionBank.filter(q => q.topic === param);
+                topicLabel = param;
+            } else {
+                questions = [...questionBank];
+                topicLabel = '全考卷題庫整合';
+            }
+
+            // Shuffle questions
+            quizState.activeQuestions = questions.sort(() => Math.random() - 0.5);
+            quizState.currentIndex = 0;
+            quizState.score = 0;
+            quizState.userAnswers = new Array(questions.length).fill(null);
+            quizState.isSubmitted = false;
+
+            document.getElementById('quiz-topic-label').textContent = topicLabel;
+            document.getElementById('quiz-total-num').textContent = questions.length;
+            document.getElementById('quiz-live-score').textContent = '0';
+
+            switchTab('quiz');
+            renderQuestion();
+        }
+
+        // Render Current Question
+        function renderQuestion() {
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            const total = quizState.activeQuestions.length;
+
+            document.getElementById('quiz-current-num').textContent = quizState.currentIndex + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizState.currentIndex + 1) / total) * 100}%`;
+            document.getElementById('quiz-q-source').textContent = `${q.exam} ${q.examNo} • ${q.topic}`;
+
+            // Question text
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            // Bookmark state
+            const isBookmarked = quizState.bookmarks.includes(q.id);
+            const bmBtn = document.getElementById('btn-bookmark');
+            bmBtn.className = isBookmarked ? "text-amber-400 hover:text-amber-500 text-lg transition" : "text-slate-300 hover:text-amber-400 text-lg transition";
+
+            // Hide explanation initially
+            const expBox = document.getElementById('quiz-explanation-box');
+            expBox.classList.add('hidden');
+
+            // Render options
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            const optionPrefixes = ["(A)", "(B)", "(C)", "(D)"];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition flex items-center space-x-3 group text-sm sm:text-base";
+                btn.onclick = () => selectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs group-hover:bg-emerald-600 group-hover:text-white transition">
+                        ${optionPrefixes[idx]}
+                    </span>
+                    <span class="flex-1 text-slate-700 font-medium">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Reset Next button state
+            const nextBtn = document.getElementById('btn-next-q');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-emerald-600 opacity-50 cursor-not-allowed text-white font-bold px-6 py-2.5 rounded-xl shadow transition";
+            nextBtn.innerHTML = quizState.currentIndex === total - 1 ? `完成測驗 <i class="fa-solid fa-check ml-1"></i>` : `下一題 <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+
+        // Option Selection Handling
+        function selectOption(selectedIndex) {
+            if (quizState.userAnswers[quizState.currentIndex] !== null) return; // already answered
+
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            quizState.userAnswers[quizState.currentIndex] = selectedIndex;
+
+            const isCorrect = selectedIndex === q.answer;
+            if (isCorrect) quizState.score += 10;
+
+            document.getElementById('quiz-live-score').textContent = quizState.score;
+
+            // Highlight options
+            const optionBtns = document.getElementById('quiz-options-container').children;
+            const optionPrefixes = ["(A)", "(B)", "(C)", "(D)"];
+
+            Array.from(optionBtns).forEach((btn, idx) => {
+                btn.onclick = null; // disable further clicks
+                if (idx === q.answer) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-center space-x-3 text-sm sm:text-base";
+                    btn.querySelector('span').className = "w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs";
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-center space-x-3 text-sm sm:text-base";
+                    btn.querySelector('span').className = "w-8 h-8 rounded-lg bg-rose-500 text-white flex items-center justify-center font-bold text-xs";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 opacity-60 flex items-center space-x-3 text-sm sm:text-base";
+                }
+            });
+
+            // Show explanation box
+            const expBox = document.getElementById('quiz-explanation-box');
+            const titleBox = document.getElementById('quiz-feedback-title');
+            const textBox = document.getElementById('quiz-explanation-text');
+
+            expBox.classList.remove('hidden');
+            if(isCorrect) {
+                expBox.className = "mt-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50/80";
+                titleBox.className = "flex items-center space-x-2 font-bold mb-1 text-emerald-700";
+                titleBox.innerHTML = `<i class="fa-solid fa-circle-check text-lg"></i> <span>回答正確！</span>`;
+            } else {
+                expBox.className = "mt-6 p-4 rounded-xl border border-rose-200 bg-rose-50/80";
+                titleBox.className = "flex items-center space-x-2 font-bold mb-1 text-rose-700";
+                titleBox.innerHTML = `<i class="fa-solid fa-circle-xmark text-lg"></i> <span>回答錯誤！正確答案為 ${optionPrefixes[q.answer]}</span>`;
+            }
+
+            textBox.textContent = q.explanation;
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('btn-next-q');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition transform hover:-translate-y-0.5";
+        }
+
+        // Next Question or Finish
+        function nextQuestion() {
+            if(quizState.currentIndex < quizState.activeQuestions.length - 1) {
+                quizState.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Finish Quiz & Show Summary
+        function finishQuiz() {
+            const total = quizState.activeQuestions.length;
+            let correctCount = 0;
+
+            quizState.activeQuestions.forEach((q, idx) => {
+                if(quizState.userAnswers[idx] === q.answer) correctCount++;
+            });
+
+            const wrongCount = total - correctCount;
+            const pct = Math.round((correctCount / total) * 100);
+
+            document.getElementById('res-correct-count').textContent = correctCount;
+            document.getElementById('res-wrong-count').textContent = wrongCount;
+            document.getElementById('res-accuracy-pct').textContent = pct + '%';
+
+            // Save history to localStorage
+            const historyEntry = {
+                date: new Date().toLocaleDateString(),
+                total,
+                correct: correctCount,
+                pct
+            };
+            quizState.quizHistory.push(historyEntry);
+            localStorage.setItem('bio_quiz_history', JSON.stringify(quizState.quizHistory));
+
+            updateStats();
+
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+        }
+
+        // Confirm Exit
+        function confirmExitQuiz() {
+            if(confirm("確定要離開目前測驗嗎？進行中的進度將不會儲存。")) {
+                switchTab('dashboard');
+            }
+        }
+
+        // Bookmark Toggle
+        function toggleBookmarkCurrent() {
+            const q = quizState.activeQuestions[quizState.currentIndex];
+            const index = quizState.bookmarks.indexOf(q.id);
+
+            if(index > -1) {
+                quizState.bookmarks.splice(index, 1);
+            } else {
+                quizState.bookmarks.push(q.id);
+            }
+
+            localStorage.setItem('bio_quiz_bookmarks', JSON.stringify(quizState.bookmarks));
+            renderQuestion();
+        }
+
+        // Render Review List
+        function renderReviewList() {
+            const topicFilter = document.getElementById('review-filter-topic').value;
+            const wrongFilter = document.getElementById('review-filter-wrong').value;
+
+            const container = document.getElementById('review-list-container');
+            container.innerHTML = '';
+
+            let filtered = questionBank.filter(q => {
+                const matchTopic = topicFilter === 'all' || q.topic === topicFilter;
+                const matchWrong = wrongFilter === 'all' || (wrongFilter === 'orig_wrong' && q.origWrong);
+                return matchTopic && matchWrong;
+            });
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-500">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-2"></i>
+                        <p>未找到符合條件的考題。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const optionPrefixes = ["(A)", "(B)", "(C)", "(D)"];
+
+            filtered.forEach(q => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4";
+
+                let optionsHTML = q.options.map((opt, i) => `
+                    <div class="p-2.5 rounded-lg text-sm ${i === q.answer ? 'bg-emerald-50 text-emerald-800 font-bold border border-emerald-200' : 'bg-slate-50 text-slate-700'}">
+                        ${optionPrefixes[i]} ${opt} ${i === q.answer ? '<span class="text-xs text-emerald-600 font-semibold ml-2">[正確答案]</span>' : ''}
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-slate-100">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-slate-100 text-slate-600 text-xs px-2.5 py-1 rounded-md font-semibold">${q.exam} ${q.examNo}</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-md font-semibold">${q.topic}</span>
+                        </div>
+                        ${q.origWrong ? '<span class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded"><i class="fa-solid fa-triangle-exclamation mr-1"></i>考卷原劃錯題</span>' : ''}
+                    </div>
+
+                    <div class="font-bold text-slate-800 text-base leading-relaxed">
+                        ${q.question}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${optionsHTML}
+                    </div>
+
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 text-sm text-slate-700 leading-relaxed">
+                        <span class="font-bold text-emerald-700 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> 解析觀念：</span>
+                        ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
