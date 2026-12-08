@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中英文 Book 2 Lesson 1：現在簡單式文法總整與 30 題互動測驗</title>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Inter 提升中英混排閱讀體驗 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. CSS 變數與基礎樣式設定 (自包含純 CSS，不依賴外部框架)
+           ========================================================================== */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --accent-light: #fef3c7;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        /* ==========================================================================
+           2. 頂部標題列與導覽分頁 (Tabs)
+           ========================================================================== */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 28px 20px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: -22px auto 24px;
+            padding: 0 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--bg-card);
+            padding: 6px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            gap: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 12px 10px;
+            border-radius: var(--radius-md);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+        }
+
+        .wrong-count-pill {
+            background: var(--danger);
+            color: #fff;
+            font-size: 0.78rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .tab-btn.active .wrong-count-pill {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        /* ==========================================================================
+           3. 主內容容器與分頁切換動畫
+           ========================================================================== */
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           4. 分頁一：文法重點總整樣式
+           ========================================================================== */
+        .grammar-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .grammar-card h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+        }
+
+        .section-num {
+            background: var(--primary);
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .feature-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+        }
+
+        .feature-box h3 {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .en-example {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.96rem;
+        }
+
+        .zh-trans {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .callout {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 14px 16px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+
+        .callout strong {
+            color: #92400e;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 12px 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+            font-size: 0.94rem;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 700;
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        code.tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+            font-size: 0.88rem;
+        }
+
+        .pronunciation-box {
+            background: #f1f5f9;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+
+        .pronunciation-box h4 {
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .pronunciation-box ul {
+            padding-left: 20px;
+            font-size: 0.92rem;
+        }
+
+        .pronunciation-box li {
+            margin-bottom: 4px;
+        }
+
+        /* ==========================================================================
+           5. 分頁二：30 題會考模擬測驗控制列與題目卡片
+           ========================================================================== */
+        .quiz-toolbar {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .toolbar-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            gap: 4px;
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .mode-btn.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .action-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .progress-area {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* 交卷總成績單 */
+        .score-banner {
+            display: none;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        /* 單題卡片樣式 */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .question-title {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.55;
+        }
+
+        .q-num {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .speak-btn {
+            flex-shrink: 0;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: inherit;
+        }
+
+        .speak-btn:hover {
+            background: #dbeafe;
+        }
+
+        .speak-btn.speaking {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box.is-correct {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .explanation-box.is-wrong {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .submit-area .btn-primary {
+            padding: 14px 36px;
+            font-size: 1.05rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ==========================================================================
+           6. 分頁三：錯題複習本樣式
+           ========================================================================== */
+        .empty-state {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 48px 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .wrong-header-bar {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* 自訂通知提示框 (取代 alert/confirm) */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+
+        .lesson-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.lesson-nav .tab-btn {
+    flex: 0 0 auto;
+    width: 110px;
+}
+
+        /* 手機版微調 */
+        @media (max-width: 600px) {
+            .tab-btn {
+                font-size: 0.86rem;
+                padding: 10px 6px;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .question-header {
+                flex-direction: column;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部標題區 -->
+    <header>
+        <div class="badge">JUNIOR HIGH ENGLISH • BOOK 2 LESSON 1</div>
+        <h1>國中英文 Book 2 Lesson 1：現在簡單式文法總整與 30 題互動測驗</h1>
+        <p>Alan Plays Basketball Every Day — 觀念統整 • 會考模擬實戰 • 語音朗讀 • 智慧錯題本</p>
+        <div class="lesson-nav">
+        <button onclick="location.href='index.html'" class="tab-btn">📚 回首頁</button>
+        <button onclick="location.href='B2L2Grammer.html'" class="tab-btn">📚 B2L2</button>
+        <button onclick="location.href='B2L3Grammer.html'" class="tab-btn">📚 B2L3</button>
+        <button onclick="location.href='B2L4Grammer.html'" class="tab-btn">📚 B2L4</button>
+        <button onclick="location.href='B2L5Grammer.html'" class="tab-btn">📚 B2L5</button>
+        <button onclick="location.href='B2L6Grammer.html'" class="tab-btn">📚 B2L6</button>
+        </div>
+    </header>
+
+    <!-- 分頁切換導覽列 -->
+    <div class="nav-container">
+        <nav class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="grammar" onclick="switchTab('grammar')">
+                <span>📖 文法重點總整</span>
+            </button>
+            <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">
+                <span>✍️ 30 題會考模擬測驗</span>
+            </button>
+            <button class="tab-btn" data-tab="wrong" onclick="switchTab('wrong')">
+                <span>❌ 錯題複習本</span>
+                <span class="wrong-count-pill" id="wrongBadge">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <main>
+        <!-- ======================================================================
+             分頁一：文法重點總整
+             ====================================================================== -->
+        <section id="panel-grammar" class="tab-panel active">
+            <!-- 重點 1 -->
+            <article class="grammar-card">
+                <h2><span class="section-num">1</span>現在簡單式的三大功能與時間線索</h2>
+                <div class="feature-grid">
+                    <div class="feature-box">
+                        <h3>① 事實或不變的真理</h3>
+                        <p class="en-example">Sheep eat grass.</p>
+                        <p class="zh-trans">綿羊吃草。（自然界不變的習性與事實）</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>② 習慣性、規律性的動作</h3>
+                        <p class="en-example">I get up at 6:30 every day.</p>
+                        <p class="zh-trans">我每天六點三十分起床。（重複發生的日常習慣）</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>③ 現在的狀態或狀況</h3>
+                        <p class="en-example">I live in Taiwan.</p>
+                        <p class="zh-trans">我住在臺灣。（目前持續的居住狀態）</p>
+                    </div>
+                </div>
+                <div class="callout">
+                    <strong>🔍 常見時間線索：</strong>
+                    看到 <code class="tag">every day / morning / week / weekend</code>（每天／早上／週／週末）或 <code class="tag">on Fridays / weekends</code>（每逢週五／週末）等規律時間副詞時，通常使用<strong>現在簡單式</strong>。
+                </div>
+            </article>
+
+            <!-- 重點 2 -->
+            <article class="grammar-card">
+                <h2><span class="section-num">2</span>肯定句、否定句與簡答句結構對照表</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 24%;">主詞類型</th>
+                                <th style="width: 26%;">肯定句</th>
+                                <th style="width: 26%;">否定句</th>
+                                <th style="width: 24%;">Yes / No 簡答句</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>第一、二人稱與複數主詞</strong><br><span class="zh-trans">I, you, we, they, 複數名詞</span></td>
+                                <td><strong>主詞 + 原形動詞</strong><br><span class="en-example">The kids like storybooks.</span></td>
+                                <td><strong>主詞 + don't + 原形動詞</strong><br><span class="en-example">We don't talk in class.</span><br><span class="zh-trans">(do not = don't)</span></td>
+                                <td><code class="tag">Yes, 代名詞 + do.</code><br><code class="tag">No, 代名詞 + don't.</code><br><span class="zh-trans">簡答後不再加一般動詞</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>第三人稱單數主詞</strong><br><span class="zh-trans">he, she, it, 單數人名/名詞</span></td>
+                                <td><strong>主詞 + 動詞變化</strong><br><span class="en-example">Micky goes to the movies every weekend.</span></td>
+                                <td><strong>主詞 + doesn't + 原形動詞</strong><br><span class="en-example">Fred doesn't live in the USA.</span><br><span class="zh-trans">(does not = doesn't)</span></td>
+                                <td><code class="tag">Yes, 代名詞 + does.</code><br><code class="tag">No, 代名詞 + doesn't.</code><br><span class="zh-trans">簡答後不再加一般動詞</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <strong>⚠️ 必考核心觀念與祈使句補充：</strong><br>
+                    1. 句中一旦出現助動詞 <code class="tag">do / does / don't / doesn't</code>，後面的<strong>一般動詞一律用原形</strong>！<br>
+                    2. 助動詞 <code class="tag">do</code> 也可用於祈使句：否定祈使句用 <code class="tag">Don't + 原形動詞</code>（例：<em>Don't talk in class.</em> 課堂上不要說話）；肯定祈使句想加強語氣時，可在句首加 <code class="tag">Do</code>（例：<em>Do finish the test in ten minutes.</em> 務必在十分鐘內完成考試）。
+                </div>
+            </article>
+
+            <!-- 重點 3 -->
+            <article class="grammar-card">
+                <h2><span class="section-num">3</span>第三人稱單數動詞變化規則與發音</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 34%;">變化規則</th>
+                                <th style="width: 66%;">代表例字</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. 直接加 <code class="tag">-s</code></strong>（多數動詞）</td>
+                                <td>cook → <strong>cooks</strong>、sit → <strong>sits</strong>、listen → <strong>listens</strong>、like → <strong>likes</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. 字尾為 <code class="tag">s, o, x, ch, sh</code> → 加 <code class="tag">-es</code></strong></td>
+                                <td>kiss → <strong>kisses</strong>、go → <strong>goes</strong>、fix → <strong>fixes</strong>、watch → <strong>watches</strong>、brush → <strong>brushes</strong>、teach → <strong>teaches</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. 字尾為「母音 + y」→ 直接加 <code class="tag">-s</code></strong></td>
+                                <td>play → <strong>plays</strong>、say → <strong>says</strong>、enjoy → <strong>enjoys</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. 字尾為「子音 + y」→ 去 y 加 <code class="tag">-ies</code></strong></td>
+                                <td>worry → <strong>worries</strong>、hurry → <strong>hurries</strong>、study → <strong>studies</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. 不規則變化</strong>（無固定規則，須熟記）</td>
+                                <td>have → <strong>has</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pronunciation-box">
+                    <h4>🔊 字尾發音規則提示：</h4>
+                    <ul>
+                        <li>字尾發音為<strong>無聲子音</strong>時，後面的 -s 發 <code class="tag">/s/</code>（例：sits, sleeps, cooks）。</li>
+                        <li>字尾發音為<strong>有聲子音或母音</strong>時，後面的 -s 發 <code class="tag">/z/</code>（例：listens, goes, plays）。</li>
+                        <li>字尾發音為 <strong>/s/, /z/, /ʃ/, /tʃ/, /ʒ/, /dʒ/</strong> 時，後面的 -s 或 -es 發 <code class="tag">/ɪz/</code>（例：uses, brushes, watches）。</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 重點 4 -->
+            <article class="grammar-card">
+                <h2><span class="section-num">4</span>What 問句與答句結構</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">句型類別</th>
+                                <th style="width: 40%;">句型結構</th>
+                                <th style="width: 38%;">實用例句</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>第一、二人稱與複數</strong></td>
+                                <td><strong>問：</strong><code class="tag">What + do + 主詞 + 原形動詞...?</code><br><strong>答：</strong><code class="tag">主詞 + 原形動詞...</code></td>
+                                <td><strong>A:</strong> What do you do every Saturday?<br><strong>B:</strong> I play soccer.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>第三人稱單數</strong></td>
+                                <td><strong>問：</strong><code class="tag">What + does + 主詞 + 原形動詞...?</code><br><strong>答：</strong><code class="tag">主詞 + 動詞變化 (-s/-es/-ies)...</code></td>
+                                <td><strong>A:</strong> What does Betty do every night?<br><strong>B:</strong> She watches TV.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <strong>💡 答題小提醒：</strong>
+                    以 <code class="tag">What</code> 開頭的問句是用來詢問具體活動或事物，回答時<strong>直接以直述句回答，絕對不加 Yes 或 No</strong>！
+                </div>
+            </article>
+        </section>
+
+        <!-- ======================================================================
+             分頁二：30 題會考模擬測驗
+             ====================================================================== -->
+        <section id="panel-quiz" class="tab-panel">
+            <div class="quiz-toolbar">
+                <div class="toolbar-top">
+                    <div class="mode-switch" role="group" aria-label="測驗模式切換">
+                        <button class="mode-btn active" id="modeInstant" onclick="setQuizMode('instant')">⚡ 即時回饋模式</button>
+                        <button class="mode-btn" id="modeExam" onclick="setQuizMode('exam')">📝 模擬考模式</button>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn" onclick="shuffleQuiz()">🔀 隨機打亂題目</button>
+                        <button class="btn" onclick="resetQuiz()">🔄 重新測驗</button>
+                    </div>
+                </div>
+
+                <div class="progress-area">
+                    <div class="progress-stats">
+                        <span id="progressText">已完成：0 / 30 題</span>
+                        <span id="liveScoreText">目前答對：0 題</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模擬考模式交卷後的總分成績單 -->
+            <div class="score-banner" id="scoreBanner">
+                <div>
+                    <div style="font-size: 0.95rem; opacity: 0.85;">🎉 模擬測驗批改完成</div>
+                    <div style="font-size: 1.15rem; font-weight: 700; margin-top: 4px;" id="scoreSummaryText">共 30 題，答對 0 題</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.82rem; opacity: 0.8;">總分 (滿分 100 分)</div>
+                    <div class="score-number" id="totalScoreDisplay">0 分</div>
+                </div>
+            </div>
+
+            <!-- 題目清單渲染區 -->
+            <div id="quizContainer"></div>
+
+            <!-- 模擬考模式交卷按鈕 -->
+            <div class="submit-area" id="examSubmitArea" style="display: none;">
+                <button class="btn btn-primary" onclick="submitExam()">✅ 交卷批改並查看詳解</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             分頁三：錯題複習本
+             ====================================================================== -->
+        <section id="panel-wrong" class="tab-panel">
+            <div class="wrong-header-bar">
+                <div>
+                    <h2 style="font-size: 1.15rem; color: var(--secondary);">❌ 專屬錯題複習本</h2>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">測驗中答錯的題目會自動儲存於此，重新練習答對即可移除！</p>
+                </div>
+                <div class="action-btns" id="wrongToolbarBtns">
+                    <button class="btn btn-primary" id="btnPracticeWrong" onclick="toggleWrongPracticeMode()">🎯 只重做錯題</button>
+                    <button class="btn btn-danger" onclick="clearAllWrong()">🗑️ 清除全部錯題</button>
+                </div>
+            </div>
+
+            <div id="wrongContainer"></div>
+        </section>
+    </main>
+
+    <!-- 底部輕量提示框 -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ==========================================================================
+           1. 題庫資料 (完整收錄 30 題國中英文 B2L1 會考導向文法測驗)
+           ========================================================================== */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                question: "_____ your brother walk to school every day?",
+                options: ["(A) Do", "(B) Does", "(C) Is", "(D) Are"],
+                answerIndex: 1,
+                explanation: "your brother 為第三人稱單數，且句中有一般動詞 walk，疑問句須用助動詞 Does 置於句首。"
+            },
+            {
+                id: 2,
+                question: "A: Does Tina like history? B: No, she _____. She likes math.",
+                options: ["(A) isn't", "(B) don't", "(C) doesn't", "(D) aren't"],
+                answerIndex: 2,
+                explanation: "問句以 Does Tina... 提問，否定簡答須用對應的助動詞縮寫 No, she doesn't.。"
+            },
+            {
+                id: 3,
+                question: "David _____ his teeth before going to bed every night.",
+                options: ["(A) brush", "(B) brushs", "(C) brushes", "(D) brushing"],
+                answerIndex: 2,
+                explanation: "主詞 David 為第三人稱單數，動詞 brush 字尾為 sh，第三人稱單數變化須加 -es 成為 brushes。"
+            },
+            {
+                id: 4,
+                question: "We _____ TV on school nights. We have to do our homework first.",
+                options: ["(A) not watch", "(B) don't watch", "(C) doesn't watch", "(D) aren't watch"],
+                answerIndex: 1,
+                explanation: "主詞 We 為複數，一般動詞 watch 的現在簡單式否定句須用 don't + 原形動詞（don't watch）。"
+            },
+            {
+                id: 5,
+                question: "A: What _____ your parents do on weekends? B: They go hiking in the mountains.",
+                options: ["(A) do", "(B) does", "(C) are", "(D) is"],
+                answerIndex: 0,
+                explanation: "主詞 your parents（你的父母）為複數，What 問句須搭配助動詞 do（What do + 複數主詞 + 原形動詞）。"
+            },
+            {
+                id: 6,
+                question: "The little boy _____ his mother's hand when they cross the street.",
+                options: ["(A) hold", "(B) holds", "(C) have", "(D) don't hold"],
+                answerIndex: 1,
+                explanation: "主詞 The little boy 為第三人稱單數，依語意「過馬路時牽著媽媽的手」選 holds（have 語意不合）。"
+            },
+            {
+                id: 7,
+                question: "A: Do the students have a test on Friday? B: Yes, _____.",
+                options: ["(A) they have", "(B) they do", "(C) we do", "(D) they are"],
+                answerIndex: 1,
+                explanation: "以 Do the students... 提問，肯定簡答須用代名詞 they 與助動詞 do（Yes, they do.），不可重複一般動詞 have。"
+            },
+            {
+                id: 8,
+                question: "My grandfather _____ coffee in the morning; he only drinks warm tea.",
+                options: ["(A) don't drink", "(B) doesn't drink", "(C) isn't drink", "(D) not drinks"],
+                answerIndex: 1,
+                explanation: "主詞 My grandfather 為第三人稱單數，否定句須用 doesn't + 原形動詞 drink。"
+            },
+            {
+                id: 9,
+                question: "What _____ Eric do after school every afternoon?",
+                options: ["(A) do", "(B) does", "(C) is", "(D) has"],
+                answerIndex: 1,
+                explanation: "主詞 Eric 為第三人稱單數，句型為 What does + 單數主詞 + 原形動詞（do）...?。"
+            },
+            {
+                id: 10,
+                question: "Cows _____ meat. They eat grass.",
+                options: ["(A) don't eat", "(B) doesn't eat", "(C) aren't eat", "(D) not eat"],
+                answerIndex: 0,
+                explanation: "主詞 Cows 為複數名詞，表達「牛不吃肉」的事實，否定句用 don't eat。"
+            },
+            {
+                id: 11,
+                question: "A: Does Leo _____ a bike to the park? B: Yes, he does.",
+                options: ["(A) rides", "(B) riding", "(C) ride", "(D) to ride"],
+                answerIndex: 2,
+                explanation: "句首已有助動詞 Does，後方的 general verb（一般動詞）必須還原為原形動詞 ride。"
+            },
+            {
+                id: 12,
+                question: "_____ worry about the test. You study hard every day.",
+                options: ["(A) Doesn't", "(B) Don't", "(C) Not", "(D) Aren't"],
+                answerIndex: 1,
+                explanation: "否定祈使句用來勸告對方「不要擔心考試」，句首一律用 Don't + 原形動詞。"
+            },
+            {
+                id: 13,
+                question: "Nancy and I _____ in the same class, but we often play together after school.",
+                options: ["(A) isn't", "(B) don't be", "(C) aren't", "(D) doesn't"],
+                answerIndex: 2,
+                explanation: "後半句 in the same class（在同一個班級）需搭配 be 動詞，主詞 Nancy and I 為複數，故否定用 aren't。"
+            },
+            {
+                id: 14,
+                question: "A: What does your sister do on Sunday mornings? B: She _____ her room.",
+                options: ["(A) clean", "(B) cleans", "(C) is clean", "(D) do cleans"],
+                answerIndex: 1,
+                explanation: "回答 What does your sister do...? 時直接用直述句，主詞 She 為第三人稱單數，動詞 clean 須加 -s 成為 cleans。"
+            },
+            {
+                id: 15,
+                question: "Those kids _____ very polite. They always say \"thank you\" to everyone.",
+                options: ["(A) do", "(B) does", "(C) are", "(D) be"],
+                answerIndex: 2,
+                explanation: "polite（有禮貌的）為形容詞，前面必須搭配 be 動詞；主詞 Those kids 為複數，故選 are。"
+            },
+            {
+                id: 16,
+                question: "A: Do you and Tom play basketball on Mondays? B: Yes, _____ do.",
+                options: ["(A) I", "(B) you", "(C) we", "(D) they"],
+                answerIndex: 2,
+                explanation: "問句主詞為 you and Tom（你和湯姆），回答時站在說話者立場應改為第一人稱複數代名詞 we。"
+            },
+            {
+                id: 17,
+                question: "Mr. Lin _____ English at a junior high school in Taipei.",
+                options: ["(A) teach", "(B) teachs", "(C) teaches", "(D) teaching"],
+                answerIndex: 2,
+                explanation: "主詞 Mr. Lin 為第三人稱單數，動詞 teach 字尾為 ch，第三人稱單數變化須加 -es 成為 teaches。"
+            },
+            {
+                id: 18,
+                question: "I have two brothers, and neither of them _____ seafood.",
+                options: ["(A) like", "(B) likes", "(C) don't like", "(D) aren't like"],
+                answerIndex: 1,
+                explanation: "neither of them（他們兩者都不）在文法上視為單數主詞，且本身已含否定意義，故動詞用肯定單數形 likes。"
+            },
+            {
+                id: 19,
+                question: "A: Does your cat sleep all day? B: No, it _____. It plays at night.",
+                options: ["(A) isn't", "(B) don't", "(C) doesn't", "(D) not"],
+                answerIndex: 2,
+                explanation: "以 Does your cat... 提問，否定簡答用對應的助動詞縮寫 No, it doesn't.。"
+            },
+            {
+                id: 20,
+                question: "_____ finish your breakfast before you go out. The bus is coming.",
+                options: ["(A) Do", "(B) Does", "(C) Are", "(D) Be"],
+                answerIndex: 0,
+                explanation: "肯定祈使句想加強語氣時，可在原形動詞前加上助動詞 Do（Do finish... 務必吃完……）。"
+            },
+            {
+                id: 21,
+                question: "What _____ they usually have for lunch at school?",
+                options: ["(A) does", "(B) do", "(C) are", "(D) is"],
+                answerIndex: 1,
+                explanation: "主詞為複數代名詞 they，且句中有一般動詞 have，What 問句須搭配助動詞 do。"
+            },
+            {
+                id: 22,
+                question: "The shop _____ at 9:00 every morning and closes at 9:00 at night.",
+                options: ["(A) open", "(B) opens", "(C) is open", "(D) does open"],
+                answerIndex: 1,
+                explanation: "主詞 The shop 為第三人稱單數，與後方並列的動詞 closes（關閉）時態一致，選 opens。"
+            },
+            {
+                id: 23,
+                question: "A: Does Betty have any sisters? B: Yes, she _____. She has two.",
+                options: ["(A) have", "(B) has", "(C) does", "(D) is"],
+                answerIndex: 2,
+                explanation: "以 Does Betty... 提問，簡答時須用助動詞 does 代替前句動作，不可直接用 have 或 has。"
+            },
+            {
+                id: 24,
+                question: "We _____ much free time on weekdays because we have cram school.",
+                options: ["(A) don't have", "(B) doesn't have", "(C) aren't have", "(D) not have"],
+                answerIndex: 0,
+                explanation: "主詞為複數 We，句中 have 為一般動詞「擁有」，現在簡單式否定句須用 don't have。"
+            },
+            {
+                id: 25,
+                question: "A: What does Sam do on Saturdays? B: He _____ video games with his cousin.",
+                options: ["(A) play", "(B) plays", "(C) playes", "(D) is play"],
+                answerIndex: 1,
+                explanation: "主詞 He 為第三人稱單數，動詞 play 字尾為「母音 a + y」，直接加 -s 成為 plays。"
+            },
+            {
+                id: 26,
+                question: "_____ your friends live near the MRT station?",
+                options: ["(A) Does", "(B) Do", "(C) Are", "(D) Is"],
+                answerIndex: 1,
+                explanation: "主詞 your friends 為複數名詞，且句中有一般動詞 live，疑問句須用助動詞 Do 開頭。"
+            },
+            {
+                id: 27,
+                question: "Kevin _____ his homework in the living room; he always does it in his room.",
+                options: ["(A) don't do", "(B) doesn't do", "(C) doesn't does", "(D) isn't do"],
+                answerIndex: 1,
+                explanation: "主詞 Kevin 為第三人稱單數，否定助動詞用 doesn't，後方「做功課」的一般動詞須用原形 do（doesn't do）。"
+            },
+            {
+                id: 28,
+                question: "A: Do your parents work on weekends? B: No, they _____. They rest at home.",
+                options: ["(A) aren't", "(B) don't", "(C) doesn't", "(D) won't"],
+                answerIndex: 1,
+                explanation: "以 Do your parents... 提問，否定簡答須用對應的助動詞縮寫 No, they don't.。"
+            },
+            {
+                id: 29,
+                question: "The sun _____ in the east.",
+                options: ["(A) rise", "(B) rises", "(C) is rise", "(D) do rise"],
+                answerIndex: 1,
+                explanation: "「太陽從東方升起」屬於自然界不變的真理，用現在簡單式；主詞 The sun 為單數，動詞加 -s 成為 rises。"
+            },
+            {
+                id: 30,
+                question: "A: What do you do after dinner? B: I _____ a walk with my dog.",
+                options: ["(A) take", "(B) takes", "(C) am take", "(D) do takes"],
+                answerIndex: 0,
+                explanation: "回答 What do you do...? 時直接用直述句，主詞為 I，使用原形動詞 take（take a walk 為「散步」）。"
+            }
+        ];
+
+        /* ==========================================================================
+           2. 應用程式狀態管理 (State & LocalStorage)
+           ========================================================================== */
+        const STORAGE_KEY = 'b2l1_wrong_questions_v1';
+
+        let state = {
+            activeTab: 'grammar',
+            quizMode: 'instant', // 'instant' | 'exam'
+            questions: [...QUESTION_BANK],
+            userAnswers: {},     // { questionId: selectedOptionIndex }
+            examSubmitted: false,
+            wrongIds: loadWrongIds(),
+            wrongPracticeMode: false,
+            wrongPracticeAnswers: {} // { questionId: selectedOptionIndex }
+        };
+
+        function loadWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wrongIds));
+            } catch (e) {
+                console.warn('無法寫入 localStorage', e);
+            }
+            updateWrongBadge();
+        }
+
+        function addWrongQuestion(qId) {
+            if (!state.wrongIds.includes(qId)) {
+                state.wrongIds.push(qId);
+                saveWrongIds();
+            }
+        }
+
+        function removeWrongQuestion(qId) {
+            state.wrongIds = state.wrongIds.filter(id => id !== qId);
+            saveWrongIds();
+        }
+
+        function updateWrongBadge() {
+            const badge = document.getElementById('wrongBadge');
+            if (badge) {
+                badge.textContent = state.wrongIds.length;
+            }
+        }
+
+        /* ==========================================================================
+           3. 分頁切換與輕量提示 (Toast)
+           ========================================================================== */
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+            });
+
+            if (tabName === 'wrong') {
+                renderWrongBook();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2400);
+        }
+
+        /* ==========================================================================
+           4. 語音朗讀功能 (Web Speech API speechSynthesis)
+           ========================================================================== */
+        function speakSentence(qId, btnEl) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ 您的瀏覽器不支援語音朗讀功能');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const qObj = QUESTION_BANK.find(item => item.id === qId);
+            if (!qObj) return;
+
+            // 判斷是否已作答或已批改：若已顯示答案，則填入正確單字念出完整句子；否則遇到空格自然停頓
+            const isRevealed = (state.quizMode === 'instant' && state.userAnswers[qId] !== undefined) ||
+                               (state.quizMode === 'exam' && state.examSubmitted) ||
+                               (state.activeTab === 'wrong' && !state.wrongPracticeMode) ||
+                               (state.activeTab === 'wrong' && state.wrongPracticeAnswers[qId] !== undefined);
+
+            let textToRead = qObj.question;
+            if (isRevealed) {
+                // 去除選項代號 "(A) " 取出純英文單字填入空格
+                const cleanAnswer = qObj.options[qObj.answerIndex].replace(/^\([A-D]\)\s*/, '');
+                textToRead = textToRead.replace(/_____/g, cleanAnswer);
+            } else {
+                // 將底線替換為逗號停頓，避免朗讀機念出 "underscore"
+                textToRead = textToRead.replace(/_____/g, ' ... ');
+            }
+
+            // 去掉對話角色前綴 A: / B: 讓發音更自然
+            textToRead = textToRead.replace(/\b[AB]:\s*/g, '');
+
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92; // 稍微放慢語速適合國中生聆聽
+
+            document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+            if (btnEl) btnEl.classList.add('speaking');
+
+            utterance.onend = () => {
+                if (btnEl) btnEl.classList.remove('speaking');
+            };
+            utterance.onerror = () => {
+                if (btnEl) btnEl.classList.remove('speaking');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* ==========================================================================
+           5. 分頁二：30 題會考模擬測驗邏輯
+           ========================================================================== */
+        function setQuizMode(mode) {
+            if (state.quizMode === mode) return;
+            state.quizMode = mode;
+
+            document.getElementById('modeInstant').classList.toggle('active', mode === 'instant');
+            document.getElementById('modeExam').classList.toggle('active', mode === 'exam');
+
+            resetQuiz(false);
+            showToast(mode === 'instant' ? '⚡ 已切換為「即時回饋模式」' : '📝 已切換為「模擬考模式」');
+        }
+
+        function shuffleQuiz() {
+            const arr = [...state.questions];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            state.questions = arr;
+            resetQuiz(false);
+            showToast('🔀 已隨機打亂 30 題順序！');
+        }
+
+        function resetQuiz(notify = true) {
+            state.userAnswers = {};
+            state.examSubmitted = false;
+            document.getElementById('scoreBanner').classList.remove('show');
+            renderQuiz();
+            if (notify) showToast('🔄 測驗已重置，可以重新開始作答！');
+        }
+
+        function handleSelectOption(qId, optIndex) {
+            if (state.quizMode === 'instant') {
+                // 即時回饋模式：作答後鎖定該題並記錄錯題
+                if (state.userAnswers[qId] !== undefined) return;
+                state.userAnswers[qId] = optIndex;
+
+                const qObj = state.questions.find(q => q.id === qId);
+                if (optIndex !== qObj.answerIndex) {
+                    addWrongQuestion(qId);
+                }
+            } else {
+                // 模擬考模式：交卷前可自由更改選項
+                if (state.examSubmitted) return;
+                state.userAnswers[qId] = optIndex;
+            }
+            renderQuiz();
+        }
+
+        function submitExam() {
+            const answeredCount = Object.keys(state.userAnswers).length;
+            if (answeredCount < state.questions.length) {
+                showToast(`⚠️ 還有 ${state.questions.length - answeredCount} 題尚未作答喔！`);
+                // 自動捲動到第一題未作答題目
+                const firstUnanswered = state.questions.find(q => state.userAnswers[q.id] === undefined);
+                if (firstUnanswered) {
+                    const el = document.getElementById(`q-card-${firstUnanswered.id}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            state.examSubmitted = true;
+
+            // 統計分數並將錯題寫入錯題本
+            let correctCount = 0;
+            state.questions.forEach(q => {
+                const userAns = state.userAnswers[q.id];
+                if (userAns === q.answerIndex) {
+                    correctCount++;
+                } else {
+                    addWrongQuestion(q.id);
+                }
+            });
+
+            const score = Math.round((correctCount / state.questions.length) * 100);
+            document.getElementById('scoreSummaryText').textContent = `共 ${state.questions.length} 題，答對 ${correctCount} 題，答錯 ${state.questions.length - correctCount} 題`;
+            document.getElementById('totalScoreDisplay').textContent = `${score} 分`;
+            document.getElementById('scoreBanner').classList.add('show');
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`🎉 批改完成！總分 ${score} 分`);
+        }
+
+        function updateProgressUI() {
+            const total = state.questions.length;
+            const answered = Object.keys(state.userAnswers).length;
+            const pct = Math.round((answered / total) * 100);
+
+            document.getElementById('progressText').textContent = `已完成：${answered} / ${total} 題`;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+
+            if (state.quizMode === 'instant' || state.examSubmitted) {
+                let correct = 0;
+                state.questions.forEach(q => {
+                    if (state.userAnswers[q.id] === q.answerIndex) correct++;
+                });
+                document.getElementById('liveScoreText').textContent = `目前答對：${correct} 題`;
+            } else {
+                document.getElementById('liveScoreText').textContent = `模擬考進行中（交卷後計分）`;
+            }
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const submitArea = document.getElementById('examSubmitArea');
+
+            submitArea.style.display = (state.quizMode === 'exam' && !state.examSubmitted) ? 'block' : 'none';
+            updateProgressUI();
+
+            container.innerHTML = state.questions.map((q, idx) => {
+                const userAns = state.userAnswers[q.id];
+                const hasAnswered = userAns !== undefined;
+                const showResult = (state.quizMode === 'instant' && hasAnswered) || (state.quizMode === 'exam' && state.examSubmitted);
+                const isCorrect = userAns === q.answerIndex;
+
+                const optionsHtml = q.options.map((optText, optIdx) => {
+                    let btnClass = 'option-btn';
+                    if (showResult) {
+                        if (optIdx === q.answerIndex) {
+                            btnClass += ' correct';
+                        } else if (optIdx === userAns) {
+                            btnClass += ' wrong';
+                        }
+                    } else if (userAns === optIdx) {
+                        btnClass += ' selected';
+                    }
+
+                    const disabledAttr = showResult ? 'disabled' : '';
+                    return `<button class="${btnClass}" ${disabledAttr} onclick="handleSelectOption(${q.id}, ${optIdx})">${optText}</button>`;
+                }).join('');
+
+                const expClass = showResult ? `explanation-box show ${isCorrect ? 'is-correct' : 'is-wrong'}` : 'explanation-box';
+                const statusLabel = isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案是 ${q.options[q.answerIndex]}`;
+
+                return `
+                    <div class="question-card" id="q-card-${q.id}">
+                        <div class="question-header">
+                            <div class="question-title"><span class="q-num">${idx + 1}.</span>${q.question}</div>
+                            <button class="speak-btn" onclick="speakSentence(${q.id}, this)" title="朗讀英文句子">🔊 朗讀題目</button>
+                        </div>
+                        <div class="options-grid">
+                            ${optionsHtml}
+                        </div>
+                        <div class="${expClass}">
+                            <strong>${statusLabel}</strong><br>
+                            <span>💡 解析：${q.explanation}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           6. 分頁三：錯題複習本邏輯
+           ========================================================================== */
+        function toggleWrongPracticeMode() {
+            if (state.wrongIds.length === 0) return;
+            state.wrongPracticeMode = !state.wrongPracticeMode;
+            state.wrongPracticeAnswers = {};
+
+            const btn = document.getElementById('btnPracticeWrong');
+            btn.textContent = state.wrongPracticeMode ? '📖 返回錯題解析檢視' : '🎯 只重做錯題';
+            renderWrongBook();
+        }
+
+        function handleWrongPracticeSelect(qId, optIdx) {
+            if (state.wrongPracticeAnswers[qId] !== undefined) return;
+            state.wrongPracticeAnswers[qId] = optIdx;
+
+            const qObj = QUESTION_BANK.find(q => q.id === qId);
+            if (optIdx === qObj.answerIndex) {
+                showToast('🎉 答對了！已將此題移出錯題本');
+                // 延遲 1.2 秒讓學生看清楚綠色正確回饋後，將題目從錯題本移除
+                setTimeout(() => {
+                    removeWrongQuestion(qId);
+                    delete state.wrongPracticeAnswers[qId];
+                    if (state.wrongIds.length === 0) {
+                        state.wrongPracticeMode = false;
+                        document.getElementById('btnPracticeWrong').textContent = '🎯 只重做錯題';
+                    }
+                    renderWrongBook();
+                }, 1200);
+            } else {
+                showToast('💪 再看一次解析，下次一定會對！');
+            }
+            renderWrongBook();
+        }
+
+        function clearAllWrong() {
+            if (state.wrongIds.length === 0) {
+                showToast('目前錯題本已經是空的囉！');
+                return;
+            }
+            state.wrongIds = [];
+            state.wrongPracticeMode = false;
+            state.wrongPracticeAnswers = {};
+            document.getElementById('btnPracticeWrong').textContent = '🎯 只重做錯題';
+            saveWrongIds();
+            renderWrongBook();
+            showToast('🗑️ 已清空全部錯題紀錄');
+        }
+
+        function renderWrongBook() {
+            const container = document.getElementById('wrongContainer');
+            const toolbarBtns = document.getElementById('wrongToolbarBtns');
+
+            if (state.wrongIds.length === 0) {
+                toolbarBtns.style.display = 'none';
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🌟</div>
+                        <h3 style="color: var(--secondary); margin-bottom: 6px;">太棒了！目前沒有任何錯題</h3>
+                        <p>前往「30 題會考模擬測驗」練習，答錯的題目會自動收錄到這裡供你隨時複習。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            toolbarBtns.style.display = 'flex';
+            const wrongQuestions = QUESTION_BANK.filter(q => state.wrongIds.includes(q.id));
+
+            container.innerHTML = wrongQuestions.map((q, idx) => {
+                if (!state.wrongPracticeMode) {
+                    // 檢視解析模式：直接標出正確答案與詳解
+                    const optionsHtml = q.options.map((optText, optIdx) => {
+                        const cls = optIdx === q.answerIndex ? 'option-btn correct' : 'option-btn';
+                        return `<button class="${cls}" disabled>${optText}</button>`;
+                    }).join('');
+
+                    return `
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title"><span class="q-num">錯題 #${idx + 1}</span> (原第 ${q.id} 題) ${q.question}</div>
+                                <div style="display:flex; gap:6px; flex-shrink:0;">
+                                    <button class="speak-btn" onclick="speakSentence(${q.id}, this)">🔊 朗讀</button>
+                                    <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="removeWrongQuestion(${q.id}); renderWrongBook(); showToast('✅ 已手動移出錯題本');">✓ 已學會移除</button>
+                                </div>
+                            </div>
+                            <div class="options-grid">${optionsHtml}</div>
+                            <div class="explanation-box show is-correct">
+                                <strong>✅ 正確答案：${q.options[q.answerIndex]}</strong><br>
+                                <span>💡 解析：${q.explanation}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // 只重做錯題互動模式
+                    const userAns = state.wrongPracticeAnswers[q.id];
+                    const hasAnswered = userAns !== undefined;
+                    const isCorrect = userAns === q.answerIndex;
+
+                    const optionsHtml = q.options.map((optText, optIdx) => {
+                        let cls = 'option-btn';
+                        if (hasAnswered) {
+                            if (optIdx === q.answerIndex) cls += ' correct';
+                            else if (optIdx === userAns) cls += ' wrong';
+                        }
+                        return `<button class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="handleWrongPracticeSelect(${q.id}, ${optIdx})">${optText}</button>`;
+                    }).join('');
+
+                    const expClass = hasAnswered ? `explanation-box show ${isCorrect ? 'is-correct' : 'is-wrong'}` : 'explanation-box';
+                    const statusLabel = isCorrect ? '✅ 答對了！正在移出錯題本...' : `❌ 還是答錯了！正確答案是 ${q.options[q.answerIndex]}`;
+
+                    return `
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-title"><span class="q-num">重練 #${idx + 1}</span> ${q.question}</div>
+                                <button class="speak-btn" onclick="speakSentence(${q.id}, this)">🔊 朗讀</button>
+                            </div>
+                            <div class="options-grid">${optionsHtml}</div>
+                            <div class="${expClass}">
+                                <strong>${statusLabel}</strong><br>
+                                <span>💡 解析：${q.explanation}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        /* ==========================================================================
+           7. 初始化頁面
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWrongBadge();
+            renderQuiz();
+            renderWrongBook();
+        });
+    </script>
+</body>
+</html>

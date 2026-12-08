@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中英文 Book 2 Lesson 2：頻率副詞與 How often 文法總整與互動測驗</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 自訂捲軸美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .lesson-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.lesson-nav .tab-btn {
+    flex: 0 0 auto;
+    width: 110px;
+}
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- 頂部標題區 -->
+    <header class="bg-gradient-to-br from-indigo-900 via-blue-800 to-blue-600 text-white pt-8 pb-12 px-4 shadow-md text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold tracking-wider px-3.5 py-1 rounded-full mb-3">
+                JUNIOR HIGH ENGLISH • BOOK 2 LESSON 2
+            </span>
+            <h1 class="text-xl sm:text-3xl font-bold tracking-tight mb-2">
+                How Often Do You Clean Your Room?
+            </h1>
+            <p class="text-blue-100 text-sm sm:text-base">
+                頻率副詞與 How often 問答句 — 文法重點總整 • 30 題會考模擬 • 語音朗讀 • 錯題複習本
+            </p>
+        </div>
+        <div class="lesson-nav">
+        <button onclick="location.href='index.html'" class="tab-btn">📚 回首頁</button>
+        <button onclick="location.href='B2L1Grammer.html'" class="tab-btn">📚 B2L1</button>
+        <button onclick="location.href='B2L3Grammer.html'" class="tab-btn">📚 B2L3</button>
+        <button onclick="location.href='B2L4Grammer.html'" class="tab-btn">📚 B2L4</button>
+        <button onclick="location.href='B2L5Grammer.html'" class="tab-btn">📚 B2L5</button>
+        <button onclick="location.href='B2L6Grammer.html'" class="tab-btn">📚 B2L6</button>
+        </div>
+        
+    </header>
+
+    <!-- 導覽分頁 Tabs -->
+    <div class="max-w-4xl mx-auto px-4 -mt-6 relative z-10 mb-6">
+        <nav class="bg-white p-1.5 rounded-2xl shadow-md border border-slate-200 flex gap-1.5" role="tablist">
+            <button id="tab-grammar" onclick="switchTab('grammar')" class="tab-btn flex-1 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-base transition-all duration-200 flex items-center justify-center gap-1.5 bg-blue-600 text-white shadow-sm">
+                <span>📖 文法重點總整</span>
+            </button>
+            <button id="tab-quiz" onclick="switchTab('quiz')" class="tab-btn flex-1 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-base transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 hover:bg-blue-50 hover:text-blue-600">
+                <span>✍️ 30題會考模擬測驗</span>
+            </button>
+            <button id="tab-wrong" onclick="switchTab('wrong')" class="tab-btn flex-1 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-base transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 hover:bg-blue-50 hover:text-blue-600">
+                <span>❌ 錯題複習本</span>
+                <span id="wrongBadge" class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="max-w-4xl mx-auto px-4">
+
+        <!-- ==================================================================
+             分頁一：文法重點總整 (Tab 1)
+             ================================================================== -->
+        <section id="panel-grammar" class="fade-in space-y-6">
+
+            <!-- 重點 1：頻率副詞程度高低排列 -->
+            <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-blue-700 flex items-center gap-2.5 pb-3 mb-4 border-b-2 border-blue-50">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm shrink-0">1</span>
+                    頻率副詞（Adverbs of Frequency）程度高低排列
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mb-5">
+                    頻率副詞用來表達動作或狀態發生的頻率與次數，通常搭配<strong>現在簡單式</strong>使用。依照發生的頻率由高到低排列如下：
+                </p>
+
+                <!-- 視覺化頻率百分比進度條卡片組 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- always -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">always</span>
+                            <span class="text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">100% 總是</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-blue-600 h-full rounded-full" style="width: 100%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：He is <strong class="text-blue-700">always</strong> happy.</p>
+                    </div>
+
+                    <!-- usually -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">usually</span>
+                            <span class="text-xs font-bold bg-blue-500 text-white px-2.5 py-0.5 rounded-full">約 80% 通常</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-blue-500 h-full rounded-full" style="width: 80%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：I <strong class="text-blue-700">usually</strong> walk to school.</p>
+                    </div>
+
+                    <!-- often -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">often</span>
+                            <span class="text-xs font-bold bg-sky-500 text-white px-2.5 py-0.5 rounded-full">約 60% 時常</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-sky-500 h-full rounded-full" style="width: 60%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：We <strong class="text-blue-700">often</strong> play tennis.</p>
+                    </div>
+
+                    <!-- sometimes -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">sometimes</span>
+                            <span class="text-xs font-bold bg-teal-500 text-white px-2.5 py-0.5 rounded-full">約 40% 有時</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-teal-500 h-full rounded-full" style="width: 40%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：<strong class="text-blue-700">Sometimes</strong> she cooks dinner.</p>
+                    </div>
+
+                    <!-- seldom -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">seldom</span>
+                            <span class="text-xs font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-full">約 15% 很少</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-amber-500 h-full rounded-full" style="width: 15%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：Emily <strong class="text-amber-700">seldom</strong> watches TV.</p>
+                    </div>
+
+                    <!-- never -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="font-bold text-lg text-slate-900">never</span>
+                            <span class="text-xs font-bold bg-rose-500 text-white px-2.5 py-0.5 rounded-full">0% 從不</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mb-2">
+                            <div class="bg-rose-500 h-full rounded-full" style="width: 3%"></div>
+                        </div>
+                        <p class="text-xs text-slate-500">例：Joe <strong class="text-rose-700">never</strong> eats ice cream.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 重點 2：頻率副詞的七大擺放位置與重點規則 -->
+            <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-blue-700 flex items-center gap-2.5 pb-3 mb-4 border-b-2 border-blue-50">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm shrink-0">2</span>
+                    頻率副詞的七大擺放位置與會考陷阱
+                </h2>
+
+                <p class="text-sm text-slate-600 mb-4">
+                    口訣記憶：<span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">be 動詞 / 助動詞之後，一般動詞之前</span>（但簡答句要往前移！）。
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200 mb-5">
+                    <table class="w-full text-left border-collapse min-w-[600px] text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                <th class="py-3 px-4 w-1/4">位置規則</th>
+                                <th class="py-3 px-4 w-1/3">句型結構</th>
+                                <th class="py-3 px-4">課本與會考代表例句</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(1) 一般動詞之前</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">主詞 + 頻率副詞 + 一般動詞</code></td>
+                                <td class="py-3 px-4">
+                                    • Kevin <strong class="text-blue-600">usually plays</strong> basketball after school.<br>
+                                    • Emily <strong class="text-blue-600">seldom watches</strong> TV.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(2) 助動詞之後</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">助動詞 + 頻率副詞 + 原形動詞</code></td>
+                                <td class="py-3 px-4">
+                                    • Mr. Lin <strong class="text-blue-600">doesn't always work</strong> on weekdays.<br>
+                                    <span class="text-xs text-slate-500">（林先生並非總是在平日工作。）</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(3) be 動詞之後</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">主詞 + be 動詞 + 頻率副詞</code></td>
+                                <td class="py-3 px-4">
+                                    • Peter <strong class="text-blue-600">is always</strong> late for school.<br>
+                                    • Greg <strong class="text-blue-600">is never</strong> late for work.
+                                </td>
+                            </tr>
+                            <tr class="bg-amber-50/70">
+                                <td class="py-3 px-4 font-bold text-amber-900">
+                                    (4) 簡化句或簡答句中<br>
+                                    <span class="inline-block mt-1 text-xs bg-red-600 text-white px-2 py-0.5 rounded-full">🔥 會考超高頻考點</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <code class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">頻率副詞 + be 動詞 / 助動詞</code><br>
+                                    <span class="text-xs text-amber-800 font-semibold">（放在 be 動詞或助動詞「之前」！）</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    • A: Do you often go to the movies?<br>
+                                    &nbsp;&nbsp;B: No, I <strong class="text-red-600">seldom do</strong>. <span class="text-xs text-slate-500">（不可寫 do seldom）</span><br>
+                                    • A: Is he late? B: Yes, he <strong class="text-red-600">always is</strong>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(5) 句首位置</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">Sometimes / Usually + 句子</code></td>
+                                <td class="py-3 px-4">
+                                    • <strong class="text-blue-600">Sometimes</strong> I don't eat breakfast.<br>
+                                    • <strong class="text-blue-600">Usually</strong> we go hiking on Sundays.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(6) 句尾位置</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">句子 + sometimes / (very) often</code></td>
+                                <td class="py-3 px-4">
+                                    • I play basketball <strong class="text-blue-600">often</strong>.<br>
+                                    • She visits her grandparents <strong class="text-blue-600">very often</strong>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-bold text-slate-800">(7) 祈使句句首</td>
+                                <td class="py-3 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-semibold">Always / Never + 原形動詞...</code></td>
+                                <td class="py-3 px-4">
+                                    • <strong class="text-blue-600">Never</strong> run on the bus. <span class="text-xs text-slate-500">（絕不要在公車上奔跑。）</span><br>
+                                    • <strong class="text-blue-600">Always</strong> be polite to your teachers.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 否定詞陷阱提醒 -->
+                <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-xl text-sm text-rose-950 space-y-1.5">
+                    <div class="font-bold text-rose-800 flex items-center gap-1.5">
+                        <span>⚠️ 重要文法禁區：seldom 與 never 的否定用法</span>
+                    </div>
+                    <p>
+                        <strong>seldom（很少）</strong>與 <strong>never（從不）</strong>本身已具有「否定」含意：
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>在直述句中<strong>絕對不可與 <code class="bg-rose-100 px-1.5 rounded font-bold">not</code> 連用</strong>（❌ <del>Joe doesn't never eat</del> → ✅ Joe <strong>never eats</strong> ice cream.）。</li>
+                        <li>在 Yes / No 問句的簡答中使用時，必須搭配 <strong><code class="bg-rose-100 px-1.5 rounded font-bold">No</code></strong> 起首，且後方助動詞不可再加 not（例：A: Does Mike often go out with Nancy? B: <strong>No, he seldom does.</strong>）。</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 重點 3：How often 問答句與次數表達 -->
+            <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+                <h2 class="text-lg sm:text-xl font-bold text-blue-700 flex items-center gap-2.5 pb-3 mb-4 border-b-2 border-blue-50">
+                    <span class="bg-blue-600 text-white w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm shrink-0">3</span>
+                    詢問活動頻率或次數的 How often 問答句
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+                        <h3 class="font-bold text-blue-900 mb-2">❓ 問句結構（詢問多常做某事）</h3>
+                        <p class="bg-white border border-blue-200 rounded-lg px-3 py-2 text-sm font-bold text-blue-700 mb-2">
+                            How often + do / does + 主詞 + 原形動詞...?
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1">
+                            <li>• <strong>How often do</strong> you watch TV?</li>
+                            <li>• <strong>How often does</strong> your mother mop the floor?</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                        <h3 class="font-bold text-emerald-900 mb-2">💬 兩種回答方式</h3>
+                        <p class="text-sm text-slate-700 mb-1.5">
+                            <strong>方式一（頻率副詞）：</strong><br>
+                            I <span class="text-emerald-700 font-bold">usually</span> watch TV on weekends.
+                        </p>
+                        <p class="text-sm text-slate-700">
+                            <strong>方式二（次數 + 一段時間）：</strong><br>
+                            She mops the floor <span class="text-emerald-700 font-bold">twice a week</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 次數表達對照表 -->
+                <h3 class="font-bold text-slate-800 text-base mb-2.5">📊 「次數 + 一段時間」時間副詞片語對照表</h3>
+                <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
+                    <table class="w-full text-left border-collapse min-w-[520px] text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                                <th class="py-2.5 px-4">次數</th>
+                                <th class="py-2.5 px-4">英文寫法</th>
+                                <th class="py-2.5 px-4">常用搭配片語</th>
+                                <th class="py-2.5 px-4">中文意思</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold">1 次</td>
+                                <td class="py-2.5 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-bold">once</code></td>
+                                <td class="py-2.5 px-4">once a week / once a month</td>
+                                <td class="py-2.5 px-4 text-slate-600">一週一次 / 一個月一次</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold">2 次</td>
+                                <td class="py-2.5 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-bold">twice</code></td>
+                                <td class="py-2.5 px-4">twice a day / twice a week</td>
+                                <td class="py-2.5 px-4 text-slate-600">一天兩次 / 一週兩次</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold">3 次以上</td>
+                                <td class="py-2.5 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-bold">數字 + times</code></td>
+                                <td class="py-2.5 px-4">three times a year / four times a day</td>
+                                <td class="py-2.5 px-4 text-slate-600">一年三次 / 一天四次</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-4 font-bold">規律每天/週</td>
+                                <td class="py-2.5 px-4"><code class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-bold">every + 單數時間</code></td>
+                                <td class="py-2.5 px-4">every day / every Sunday / every two weeks</td>
+                                <td class="py-2.5 px-4 text-slate-600">每天 / 每週日 / 每兩週</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-xl text-sm text-amber-950">
+                    <strong>💡 易混淆字辨析（time 的可數與不可數）：</strong><br>
+                    • 當 <strong>time</strong> 表示「<strong>次數</strong>」時為<strong>可數名詞</strong>，三次以上必須加 <code class="bg-amber-100 px-1.5 rounded font-bold">-s</code>（如 three <strong>times</strong>）；若只問「幾次」則用 <code class="bg-amber-100 px-1.5 rounded font-bold">How many times</code>。<br>
+                    • 當 <strong>time</strong> 表示「<strong>時間</strong>」時為<strong>不可數名詞</strong>，不可加 -s（如 I don't have much <strong>time</strong>. 我沒有太多時間）。
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================================================================
+             分頁二：30 題會考模擬測驗 (Tab 2)
+             ================================================================== -->
+        <section id="panel-quiz" class="hidden fade-in">
+            <!-- 控制工具列 -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 mb-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <!-- 雙模式切換 -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+                        <button id="modeInstant" onclick="setQuizMode('instant')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm">
+                            ⚡ 即時回饋模式
+                        </button>
+                        <button id="modeExam" onclick="setQuizMode('exam')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                            📝 模擬考模式
+                        </button>
+                    </div>
+
+                    <!-- 題目操作按鈕 -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="shuffleQuiz()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            🔀 隨機打亂題目
+                        </button>
+                        <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            🔄 重新測驗
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 進度條與即時統計 -->
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-600 mb-1.5">
+                        <span id="progressText">已完成：0 / 30 題</span>
+                        <span id="liveScoreText">目前答對：0 題</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progressFill" class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模擬考模式總分成績單 -->
+            <div id="scoreBanner" class="hidden bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <div class="text-xs sm:text-sm text-blue-300 font-semibold">🎉 模擬測驗批改完成</div>
+                    <div id="scoreSummaryText" class="text-base sm:text-lg font-bold mt-1">共 30 題，答對 0 題</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-slate-400">總分（滿分 100 分）</div>
+                    <div id="totalScoreDisplay" class="text-3xl sm:text-4xl font-extrabold text-sky-400">0 分</div>
+                </div>
+            </div>
+
+            <!-- 題目列表容器 -->
+            <div id="quizContainer" class="space-y-4"></div>
+
+            <!-- 模擬考模式交卷按鈕 -->
+            <div id="examSubmitArea" class="hidden text-center mt-8">
+                <button onclick="submitExam()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-base sm:text-lg px-8 py-3.5 rounded-2xl shadow-lg shadow-blue-600/30 transition transform active:scale-95">
+                    ✅ 交卷批改並查看詳解
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             分頁三：錯題複習本 (Tab 3)
+             ================================================================== -->
+        <section id="panel-wrong" class="hidden fade-in">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 mb-5 shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">❌ 專屬錯題複習本</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">測驗中答錯的題目會自動儲存於此，切換「只重做錯題」答對後即可自動移除！</p>
+                </div>
+                <div id="wrongToolbarBtns" class="flex flex-wrap gap-2">
+                    <button id="btnPracticeWrong" onclick="toggleWrongPracticeMode()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        🎯 只重做錯題
+                    </button>
+                    <button onclick="clearAllWrong()" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                        🗑️ 清除全部錯題
+                    </button>
+                </div>
+            </div>
+
+            <div id="wrongContainer" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- 底部輕量通知 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-xl transition-all duration-300 z-50 pointer-events-none whitespace-nowrap">
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. 題庫資料 (30 題國中英文 Book 2 Lesson 2 會考導向文法測驗)
+           ========================================================================== */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                q: "Peter is a good boy. He ______ late for school.",
+                speak: "Peter is a good boy. He is never late for school.",
+                options: ["(A) never is", "(B) is never", "(C) doesn't never", "(D) never does"],
+                ans: 1,
+                exp: "主詞 He 搭配 be 動詞 is，頻率副詞 never 必須放在「be 動詞之後」，故選 (B) is never。"
+            },
+            {
+                id: 2,
+                q: "Allen has many special toys, but he ______ with them.",
+                speak: "Allen has many special toys, but he never plays with them.",
+                options: ["(A) play never", "(B) plays never", "(C) never play", "(D) never plays"],
+                ans: 3,
+                exp: "頻率副詞 never 須放在「一般動詞之前」，且主詞 he 為第三人稱單數，動詞 play 須加 -s 成為 plays。"
+            },
+            {
+                id: 3,
+                q: "We like to go to Amy's parties. Her parties ______.",
+                speak: "We like to go to Amy's parties. Her parties are usually cool.",
+                options: ["(A) usually are cool", "(B) are usually cool", "(C) usually cool are", "(D) cool usually are"],
+                ans: 1,
+                exp: "主詞 Her parties 為複數，搭配 be 動詞 are，頻率副詞 usually 放在 be 動詞之後、形容詞 cool 之前。"
+            },
+            {
+                id: 4,
+                q: "A: ______ do you go to the museum?  B: I go there twice a year.",
+                speak: "How often do you go to the museum? I go there twice a year.",
+                options: ["(A) What time", "(B) How many", "(C) How often", "(D) What day"],
+                ans: 2,
+                exp: "答句回答「一年兩次（twice a year）」表示活動頻率，故問句須用疑問詞 How often（多常）提問。"
+            },
+            {
+                id: 5,
+                q: "A: Do you often go to the movies?  B: No, I ______. I am too busy.",
+                speak: "Do you often go to the movies? No, I seldom do. I am too busy.",
+                options: ["(A) do seldom", "(B) seldom do", "(C) don't seldom", "(D) am seldom"],
+                ans: 1,
+                exp: "【會考超高頻陷阱】在簡答句中，頻率副詞必須放在助動詞或 be 動詞「之前」，且 seldom 本身具否定意涵不可再與 don't 連用，故選 (B) seldom do。"
+            },
+            {
+                id: 6,
+                q: "A: Is Mr. Wang always busy on Mondays?  B: Yes, he ______.",
+                speak: "Is Mr. Wang always busy on Mondays? Yes, he always is.",
+                options: ["(A) is always", "(B) always is", "(C) does always", "(D) always does"],
+                ans: 1,
+                exp: "問句用 be 動詞 Is 提問，簡答亦用 is；在簡答句中，頻率副詞 always 必須移到 be 動詞之前，故選 (B) always is。"
+            },
+            {
+                id: 7,
+                q: "Joe ______ eats ice cream because he doesn't like sweet food.",
+                speak: "Joe never eats ice cream because he doesn't like sweet food.",
+                options: ["(A) doesn't never", "(B) never", "(C) isn't never", "(D) not always"],
+                ans: 1,
+                exp: "依語意「因為他不喜歡甜食」可知他從不吃冰淇淋；never 本身已是否定副詞，不可與 doesn't 或 isn't 連用。"
+            },
+            {
+                id: 8,
+                q: "Mr. Lin ______ work on weekends. Sometimes he has to go to the office.",
+                speak: "Mr. Lin doesn't always work on weekends. Sometimes he has to go to the office.",
+                options: ["(A) always doesn't", "(B) doesn't always", "(C) isn't always", "(D) always isn't"],
+                ans: 1,
+                exp: "句中有原形一般動詞 work，否定助動詞用 doesn't，頻率副詞 always 須放在「助動詞之後、原形動詞之前」，即 doesn't always work（並非總是）。"
+            },
+            {
+                id: 9,
+                q: "______ run on the bus. It is very dangerous!",
+                speak: "Never run on the bus. It is very dangerous!",
+                options: ["(A) Seldom", "(B) Often", "(C) Usually", "(D) Never"],
+                ans: 3,
+                exp: "祈使句句首可用 Always 或 Never 加強語氣；依語意「在公車上很危險」，應選 Never（絕不要）。"
+            },
+            {
+                id: 10,
+                q: "A: How often does your sister mop the floor?  B: She mops it ______.",
+                speak: "How often does your sister mop the floor? She mops it three times a week.",
+                options: ["(A) three time a week", "(B) three times a week", "(C) three times week", "(D) third times a week"],
+                ans: 1,
+                exp: "表達「一週三次」，time 當「次數」為可數名詞須加 -s 成為 times，且「一週」須加不定冠詞 a，故為 three times a week。"
+            },
+            {
+                id: 11,
+                q: "My dad brushes his teeth ______ a day—after breakfast and before bed.",
+                speak: "My dad brushes his teeth twice a day, after breakfast and before bed.",
+                options: ["(A) one", "(B) two", "(C) twice", "(D) two time"],
+                ans: 2,
+                exp: "後方補充「早餐後和睡前」共兩次，英文「兩次」專用副詞 twice，不說 two times。"
+            },
+            {
+                id: 12,
+                q: "A: Does Mike often eat out with his friends?  B: ______, he seldom does. He usually cooks at home.",
+                speak: "Does Mike often eat out with his friends? No, he seldom does. He usually cooks at home.",
+                options: ["(A) Yes", "(B) No", "(C) Sure", "(D) Always"],
+                ans: 1,
+                exp: "seldom（很少）具有否定含意，在 Yes / No 問句的答句中使用時，前面必須搭配 No 起首。"
+            },
+            {
+                id: 13,
+                q: "______ I walk to school with my brother, and sometimes I take the bus.",
+                speak: "Sometimes I walk to school with my brother, and sometimes I take the bus.",
+                options: ["(A) Never", "(B) Seldom", "(C) Sometimes", "(D) Always"],
+                ans: 2,
+                exp: "在六大頻率副詞中，只有 sometimes 和 usually 可以放在直述句的「句首」，搭配後半句 and sometimes... 語意最通順。"
+            },
+            {
+                id: 14,
+                q: "I like basketball very much, so I play it with my classmates ______.",
+                speak: "I like basketball very much, so I play it with my classmates very often.",
+                options: ["(A) always", "(B) usually", "(C) never", "(D) very often"],
+                ans: 3,
+                exp: "只有 sometimes 和 (very) often 可以放在肯定直述句的「句尾」，其他如 always, usually 不可放句尾。"
+            },
+            {
+                id: 15,
+                q: "A: ______ do you clean your bedroom?  B: Every Sunday morning.",
+                speak: "How often do you clean your bedroom? Every Sunday morning.",
+                options: ["(A) How often", "(B) How many", "(C) What time", "(D) Where"],
+                ans: 0,
+                exp: "答句 Every Sunday morning（每個星期天早上）說明動作發生的規律頻率，故用 How often 提問。"
+            },
+            {
+                id: 16,
+                q: "Pamela ______ coffee and sandwiches for breakfast every morning.",
+                speak: "Pamela usually has coffee and sandwiches for breakfast every morning.",
+                options: ["(A) have usually", "(B) has usually", "(C) usually have", "(D) usually has"],
+                ans: 3,
+                exp: "頻率副詞 usually 放在一般動詞之前，主詞 Pamela 為第三人稱單數，動詞 have 的單數變化為 has。"
+            },
+            {
+                id: 17,
+                q: "Math questions are ______ difficult for Sammy. He always gets 100 on math tests.",
+                speak: "Math questions are never difficult for Sammy. He always gets 100 on math tests.",
+                options: ["(A) always", "(B) usually", "(C) often", "(D) never"],
+                ans: 3,
+                exp: "由後句「他數學考試總是考 100 分」推論，數學題對他來說「從不（never）」困難。"
+            },
+            {
+                id: 18,
+                q: "A: How many ______ do you visit your grandparents a month?  B: Twice.",
+                speak: "How many times do you visit your grandparents a month? Twice.",
+                options: ["(A) time", "(B) times", "(C) often", "(D) day"],
+                ans: 1,
+                exp: "How many 後方必須接「複數可數名詞」，time 在此表「次數」為可數，須加 -s 成為 times。"
+            },
+            {
+                id: 19,
+                q: "The naughty boy ______ follows the school rules, so the teachers don't like him.",
+                speak: "The naughty boy seldom follows the school rules, so the teachers don't like him.",
+                options: ["(A) always", "(B) usually", "(C) seldom", "(D) often"],
+                ans: 2,
+                exp: "由前文 naughty（頑皮的）及後果「老師不喜歡他」推論，他「很少（seldom）」遵守校規。"
+            },
+            {
+                id: 20,
+                q: "A: Does your brother take out the trash?  B: Yes, he ______ it every night.",
+                speak: "Does your brother take out the trash? Yes, he always does it every night.",
+                options: ["(A) does always", "(B) always does", "(C) is always", "(D) always is"],
+                ans: 1,
+                exp: "此處的 does 不是簡答助動詞，而是代替前句 take out the trash 的「一般動詞（做）」，頻率副詞 always 放在一般動詞之前，故選 always does。"
+            },
+            {
+                id: 21,
+                q: "Gina is a big fan of BTS. She ______ misses their concerts.",
+                speak: "Gina is a big fan of BTS. She never misses their concerts.",
+                options: ["(A) always", "(B) often", "(C) usually", "(D) never"],
+                ans: 3,
+                exp: "miss 在此意為「錯過」。因為 Gina 是超級粉絲（big fan），所以她「從不（never）」錯過他們的演唱會。"
+            },
+            {
+                id: 22,
+                q: "A: ______ does your father wash his car?  B: He washes it once a month.",
+                speak: "How often does your father wash his car? He washes it once a month.",
+                options: ["(A) How often", "(B) How old", "(C) Who", "(D) What"],
+                ans: 0,
+                exp: "答句 once a month（一個月一次）表示頻率，主詞 your father 為單數，問句用 How often does...。"
+            },
+            {
+                id: 23,
+                q: "I don't have much ______ to watch TV on school days because I have a lot of homework.",
+                speak: "I don't have much time to watch TV on school days because I have a lot of homework.",
+                options: ["(A) time", "(B) times", "(C) often", "(D) once"],
+                ans: 0,
+                exp: "much 後方接「不可數名詞」，此處 time 指「時間」而非次數，故不可加 -s，選 (A) time。"
+            },
+            {
+                id: 24,
+                q: "Lucas and Rick are quiet students. They ______ talk in class.",
+                speak: "Lucas and Rick are quiet students. They never talk in class.",
+                options: ["(A) are never", "(B) never are", "(C) never", "(D) don't never"],
+                ans: 2,
+                exp: "句中已有一般動詞 talk，不需要 be 動詞 are，直接將頻率副詞 never 放在一般動詞 talk 之前即可。"
+            },
+            {
+                id: 25,
+                q: "A: Are Michelle's stories fun?  B: Yes, her stories ______.",
+                speak: "Are Michelle's stories fun? Yes, her stories are always fun.",
+                options: ["(A) always are fun", "(B) are always fun", "(C) fun always are", "(D) do always fun"],
+                ans: 1,
+                exp: "本句為完整直述句（非簡答句），主詞 her stories 為複數，頻率副詞 always 放在 be 動詞 are 之後、形容詞 fun 之前。"
+            },
+            {
+                id: 26,
+                q: "______ be late for the meeting tomorrow morning. It's very important.",
+                speak: "Never be late for the meeting tomorrow morning. It's very important.",
+                options: ["(A) Not", "(B) Doesn't", "(C) Never", "(D) Seldom"],
+                ans: 2,
+                exp: "否定祈使句除了用 Don't 開頭外，也可用 Never 置於原形動詞（此處為 be）之前加強語氣，表「絕不要遲到」。"
+            },
+            {
+                id: 27,
+                q: "A: How often do you and your sister do the dishes?  B: ______ do them every evening.",
+                speak: "How often do you and your sister do the dishes? We do them every evening.",
+                options: ["(A) I", "(B) You", "(C) We", "(D) They"],
+                ans: 2,
+                exp: "問句主詞為 you and your sister（你和你姊姊），回答時應使用第一人稱複數代名詞 We。"
+            },
+            {
+                id: 28,
+                q: "Doris ______ housework on Mondays because she has to work late.",
+                speak: "Doris seldom does housework on Mondays because she has to work late.",
+                options: ["(A) seldom do", "(B) do seldom", "(C) seldom does", "(D) does seldom"],
+                ans: 2,
+                exp: "主詞 Doris 為第三人稱單數，一般動詞「做家事」須用 does housework，頻率副詞 seldom 放在一般動詞之前，故為 seldom does。"
+            },
+            {
+                id: 29,
+                q: "A: Do you ever go to the night market?  B: Yes, I go there ______.",
+                speak: "Do you ever go to the night market? Yes, I go there once a week.",
+                options: ["(A) once a week", "(B) a week once", "(C) one time week", "(D) every weeks"],
+                ans: 0,
+                exp: "英文頻率片語順序為「次數 + 一段時間」，「一週一次」正確寫法為 once a week。"
+            },
+            {
+                id: 30,
+                q: "Noah's desk ______ clean because he puts everything in the right place every day.",
+                speak: "Noah's desk is always clean because he puts everything in the right place every day.",
+                options: ["(A) always is", "(B) is always", "(C) does always", "(D) always does"],
+                ans: 1,
+                exp: "clean 在此為形容詞「乾淨的」，須搭配 be 動詞 is；在直述句中，頻率副詞 always 放在 be 動詞之後，故選 (B) is always。"
+            }
+        ];
+
+        /* ==========================================================================
+           2. 狀態管理與 LocalStorage 持久化 (Key: b2l2_grammar_mistakes)
+           ========================================================================== */
+        const STORAGE_KEY = 'b2l2_grammar_mistakes';
+
+        let state = {
+            activeTab: 'grammar',
+            quizMode: 'instant', // 'instant' | 'exam'
+            questions: [...QUESTION_BANK],
+            userAnswers: {},     // { questionId: optionIndex }
+            examSubmitted: false,
+            wrongIds: loadWrongIds(),
+            wrongPracticeMode: false,
+            wrongPracticeAnswers: {}
+        };
+
+        function loadWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wrongIds));
+            } catch (e) {
+                console.warn('localStorage 寫入失敗', e);
+            }
+            updateWrongBadge();
+        }
+
+        function addWrongQuestion(qId) {
+            if (!state.wrongIds.includes(qId)) {
+                state.wrongIds.push(qId);
+                saveWrongIds();
+            }
+        }
+
+        function removeWrongQuestion(qId) {
+            state.wrongIds = state.wrongIds.filter(id => id !== qId);
+            saveWrongIds();
+        }
+
+        function updateWrongBadge() {
+            const badge = document.getElementById('wrongBadge');
+            if (badge) badge.textContent = state.wrongIds.length;
+        }
+
+        /* ==========================================================================
+           3. 分頁切換與輕量提示 Toast
+           ========================================================================== */
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+
+            ['grammar', 'quiz', 'wrong'].forEach(name => {
+                const btn = document.getElementById(`tab-${name}`);
+                const panel = document.getElementById(`panel-${name}`);
+                const isActive = name === tabName;
+
+                if (isActive) {
+                    btn.className = 'tab-btn flex-1 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-base transition-all duration-200 flex items-center justify-center gap-1.5 bg-blue-600 text-white shadow-sm';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'tab-btn flex-1 py-3 px-2 sm:px-4 rounded-xl font-bold text-xs sm:text-base transition-all duration-200 flex items-center justify-center gap-1.5 text-slate-600 hover:bg-blue-50 hover:text-blue-600';
+                    panel.classList.add('hidden');
+                }
+            });
+
+            if (tabName === 'wrong') {
+                renderWrongBook();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2400);
+        }
+
+        /* ==========================================================================
+           4. Web Speech API 英文語音朗讀
+           ========================================================================== */
+        function speakSentence(qId, btnEl) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ 您的瀏覽器不支援語音朗讀功能');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const qObj = QUESTION_BANK.find(item => item.id === qId);
+            if (!qObj) return;
+
+            // 若該題已顯示答案，朗讀完整正確句子；若尚未作答，空格處以停頓念出題幹
+            const isRevealed = (state.quizMode === 'instant' && state.userAnswers[qId] !== undefined) ||
+                               (state.quizMode === 'exam' && state.examSubmitted) ||
+                               (state.activeTab === 'wrong' && !state.wrongPracticeMode) ||
+                               (state.activeTab === 'wrong' && state.wrongPracticeAnswers[qId] !== undefined);
+
+            let textToRead = isRevealed
+                ? qObj.speak
+                : qObj.q.replace(/______/g, ' ... ').replace(/\b[AB]:\s*/g, '');
+
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+
+            document.querySelectorAll('.speak-btn').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white');
+                b.classList.add('bg-blue-50', 'text-blue-600');
+            });
+
+            if (btnEl) {
+                btnEl.classList.remove('bg-blue-50', 'text-blue-600');
+                btnEl.classList.add('bg-blue-600', 'text-white');
+            }
+
+            const resetBtnStyle = () => {
+                if (btnEl) {
+                    btnEl.classList.remove('bg-blue-600', 'text-white');
+                    btnEl.classList.add('bg-blue-50', 'text-blue-600');
+                }
+            };
+
+            utterance.onend = resetBtnStyle;
+            utterance.onerror = resetBtnStyle;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* ==========================================================================
+           5. 30 題會考模擬測驗邏輯 (Tab 2)
+           ========================================================================== */
+        function setQuizMode(mode) {
+            if (state.quizMode === mode) return;
+            state.quizMode = mode;
+
+            const btnInstant = document.getElementById('modeInstant');
+            const btnExam = document.getElementById('modeExam');
+
+            if (mode === 'instant') {
+                btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm';
+                btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnExam.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-blue-600 shadow-sm';
+                btnInstant.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            }
+
+            resetQuiz(false);
+            showToast(mode === 'instant' ? '⚡ 已切換為「即時回饋模式」' : '📝 已切換為「模擬考模式」');
+        }
+
+        function shuffleQuiz() {
+            const arr = [...state.questions];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            state.questions = arr;
+            resetQuiz(false);
+            showToast('🔀 已隨機打亂 30 題順序！');
+        }
+
+        function resetQuiz(notify = true) {
+            state.userAnswers = {};
+            state.examSubmitted = false;
+            document.getElementById('scoreBanner').classList.add('hidden');
+            renderQuiz();
+            if (notify) showToast('🔄 測驗已重置，可以重新開始作答！');
+        }
+
+        function handleSelectOption(qId, optIndex) {
+            if (state.quizMode === 'instant') {
+                if (state.userAnswers[qId] !== undefined) return;
+                state.userAnswers[qId] = optIndex;
+
+                const qObj = state.questions.find(q => q.id === qId);
+                if (optIndex !== qObj.ans) {
+                    addWrongQuestion(qId);
+                }
+            } else {
+                if (state.examSubmitted) return;
+                state.userAnswers[qId] = optIndex;
+            }
+            renderQuiz();
+        }
+
+        function submitExam() {
+            const answeredCount = Object.keys(state.userAnswers).length;
+            if (answeredCount < state.questions.length) {
+                showToast(`⚠️ 還有 ${state.questions.length - answeredCount} 題尚未作答喔！`);
+                const firstUnanswered = state.questions.find(q => state.userAnswers[q.id] === undefined);
+                if (firstUnanswered) {
+                    const el = document.getElementById(`q-card-${firstUnanswered.id}`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            state.examSubmitted = true;
+
+            let correctCount = 0;
+            state.questions.forEach(q => {
+                const userAns = state.userAnswers[q.id];
+                if (userAns === q.ans) {
+                    correctCount++;
+                } else {
+                    addWrongQuestion(q.id);
+                }
+            });
+
+            const score = Math.round((correctCount / state.questions.length) * 100);
+            document.getElementById('scoreSummaryText').textContent = `共 ${state.questions.length} 題，答對 ${correctCount} 題，答錯 ${state.questions.length - correctCount} 題`;
+            document.getElementById('totalScoreDisplay').textContent = `${score} 分`;
+            document.getElementById('scoreBanner').classList.remove('hidden');
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`🎉 批改完成！總分 ${score} 分`);
+        }
+
+        function updateProgressUI() {
+            const total = state.questions.length;
+            const answered = Object.keys(state.userAnswers).length;
+            const pct = Math.round((answered / total) * 100);
+
+            document.getElementById('progressText').textContent = `已完成：${answered} / ${total} 題`;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+
+            if (state.quizMode === 'instant' || state.examSubmitted) {
+                let correct = 0;
+                state.questions.forEach(q => {
+                    if (state.userAnswers[q.id] === q.ans) correct++;
+                });
+                document.getElementById('liveScoreText').textContent = `目前答對：${correct} 題`;
+            } else {
+                document.getElementById('liveScoreText').textContent = `模擬考進行中（交卷後計分）`;
+            }
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            const submitArea = document.getElementById('examSubmitArea');
+
+            if (state.quizMode === 'exam' && !state.examSubmitted) {
+                submitArea.classList.remove('hidden');
+            } else {
+                submitArea.classList.add('hidden');
+            }
+
+            updateProgressUI();
+
+            container.innerHTML = state.questions.map((q, idx) => {
+                const userAns = state.userAnswers[q.id];
+                const hasAnswered = userAns !== undefined;
+                const showResult = (state.quizMode === 'instant' && hasAnswered) || (state.quizMode === 'exam' && state.examSubmitted);
+                const isCorrect = userAns === q.ans;
+
+                const optionsHtml = q.options.map((optText, optIdx) => {
+                    let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-500 hover:bg-blue-50/60';
+                    if (showResult) {
+                        if (optIdx === q.ans) {
+                            btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                        } else if (optIdx === userAns) {
+                            btnStyle = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+                        } else {
+                            btnStyle = 'bg-slate-50 border-slate-200 text-slate-400';
+                        }
+                    } else if (userAns === optIdx) {
+                        btnStyle = 'bg-blue-50 border-blue-600 text-blue-800 font-bold';
+                    }
+
+                    const disabledAttr = showResult ? 'disabled' : '';
+                    return `
+                        <button ${disabledAttr} onclick="handleSelectOption(${q.id}, ${optIdx})"
+                            class="text-left border-2 rounded-xl px-4 py-3 text-sm sm:text-base transition-all duration-150 ${btnStyle} ${showResult ? 'cursor-default' : 'cursor-pointer'}">
+                            ${optText}
+                        </button>
+                    `;
+                }).join('');
+
+                const expHtml = showResult ? `
+                    <div class="mt-4 p-4 rounded-xl text-sm leading-relaxed border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-rose-50/80 border-rose-200 text-rose-950'}">
+                        <div class="font-bold mb-1">
+                            ${isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案是 ${q.options[q.ans]}`}
+                        </div>
+                        <div>💡 <strong>解析：</strong>${q.exp}</div>
+                    </div>
+                ` : '';
+
+                return `
+                    <div id="q-card-${q.id}" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+                            <div class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <span class="text-blue-600 mr-1.5">${idx + 1}.</span>${q.q}
+                            </div>
+                            <button onclick="speakSentence(${q.id}, this)" title="朗讀英文句子"
+                                class="speak-btn self-start shrink-0 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-full px-3 py-1.5 text-xs font-bold transition flex items-center gap-1">
+                                🔊 朗讀題目
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+                        ${expHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           6. 錯題複習本邏輯 (Tab 3)
+           ========================================================================== */
+        function toggleWrongPracticeMode() {
+            if (state.wrongIds.length === 0) return;
+            state.wrongPracticeMode = !state.wrongPracticeMode;
+            state.wrongPracticeAnswers = {};
+
+            const btn = document.getElementById('btnPracticeWrong');
+            btn.textContent = state.wrongPracticeMode ? '📖 返回錯題解析檢視' : '🎯 只重做錯題';
+            renderWrongBook();
+        }
+
+        function handleWrongPracticeSelect(qId, optIdx) {
+            if (state.wrongPracticeAnswers[qId] !== undefined) return;
+            state.wrongPracticeAnswers[qId] = optIdx;
+
+            const qObj = QUESTION_BANK.find(q => q.id === qId);
+            if (optIdx === qObj.ans) {
+                showToast('🎉 答對了！已將此題移出錯題本');
+                setTimeout(() => {
+                    removeWrongQuestion(qId);
+                    delete state.wrongPracticeAnswers[qId];
+                    if (state.wrongIds.length === 0) {
+                        state.wrongPracticeMode = false;
+                        document.getElementById('btnPracticeWrong').textContent = '🎯 只重做錯題';
+                    }
+                    renderWrongBook();
+                }, 1200);
+            } else {
+                showToast('💪 再看一次解析，下次一定會對！');
+            }
+            renderWrongBook();
+        }
+
+        function clearAllWrong() {
+            if (state.wrongIds.length === 0) {
+                showToast('目前錯題本已經是空的囉！');
+                return;
+            }
+            state.wrongIds = [];
+            state.wrongPracticeMode = false;
+            state.wrongPracticeAnswers = {};
+            document.getElementById('btnPracticeWrong').textContent = '🎯 只重做錯題';
+            saveWrongIds();
+            renderWrongBook();
+            showToast('🗑️ 已清空全部錯題紀錄');
+        }
+
+        function renderWrongBook() {
+            const container = document.getElementById('wrongContainer');
+            const toolbarBtns = document.getElementById('wrongToolbarBtns');
+
+            if (state.wrongIds.length === 0) {
+                toolbarBtns.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm">
+                        <div class="text-5xl mb-3">🌟</div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">太棒了！目前沒有任何錯題</h3>
+                        <p class="text-sm text-slate-500">前往「30題會考模擬測驗」練習，答錯的題目會自動收錄到這裡供你隨時複習。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            toolbarBtns.classList.remove('hidden');
+            const wrongQuestions = QUESTION_BANK.filter(q => state.wrongIds.includes(q.id));
+
+            container.innerHTML = wrongQuestions.map((q, idx) => {
+                if (!state.wrongPracticeMode) {
+                    // 檢視解析模式
+                    const optionsHtml = q.options.map((optText, optIdx) => {
+                        const cls = optIdx === q.ans
+                            ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'
+                            : 'bg-slate-50 border-slate-200 text-slate-500';
+                        return `<button disabled class="text-left border-2 rounded-xl px-4 py-3 text-sm sm:text-base cursor-default ${cls}">${optText}</button>`;
+                    }).join('');
+
+                    return `
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+                                <div class="text-base sm:text-lg font-bold text-slate-900">
+                                    <span class="text-rose-600 mr-1.5">錯題 #${idx + 1}</span>
+                                    <span class="text-xs text-slate-400 font-normal mr-1.5">(原第 ${q.id} 題)</span>
+                                    ${q.q}
+                                </div>
+                                <div class="flex gap-2 shrink-0">
+                                    <button onclick="speakSentence(${q.id}, this)" class="speak-btn bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-full px-3 py-1.5 text-xs font-bold transition">
+                                        🔊 朗讀
+                                    </button>
+                                    <button onclick="removeWrongQuestion(${q.id}); renderWrongBook(); showToast('✅ 已手動移出錯題本');"
+                                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full px-3 py-1.5 text-xs font-bold transition">
+                                        ✓ 已學會移除
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+                            <div class="mt-4 p-4 rounded-xl text-sm leading-relaxed border bg-emerald-50/80 border-emerald-200 text-emerald-950">
+                                <div class="font-bold mb-1">✅ 正確答案：${q.options[q.ans]}</div>
+                                <div>💡 <strong>解析：</strong>${q.exp}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // 只重做錯題互動模式
+                    const userAns = state.wrongPracticeAnswers[q.id];
+                    const hasAnswered = userAns !== undefined;
+                    const isCorrect = userAns === q.ans;
+
+                    const optionsHtml = q.options.map((optText, optIdx) => {
+                        let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-500 hover:bg-blue-50/60';
+                        if (hasAnswered) {
+                            if (optIdx === q.ans) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                            else if (optIdx === userAns) cls = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
+                            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                        }
+                        return `
+                            <button ${hasAnswered ? 'disabled' : ''} onclick="handleWrongPracticeSelect(${q.id}, ${optIdx})"
+                                class="text-left border-2 rounded-xl px-4 py-3 text-sm sm:text-base transition ${cls} ${hasAnswered ? 'cursor-default' : 'cursor-pointer'}">
+                                ${optText}
+                            </button>
+                        `;
+                    }).join('');
+
+                    const expHtml = hasAnswered ? `
+                        <div class="mt-4 p-4 rounded-xl text-sm leading-relaxed border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-rose-50/80 border-rose-200 text-rose-950'}">
+                            <div class="font-bold mb-1">
+                                ${isCorrect ? '✅ 答對了！正在移出錯題本...' : `❌ 還是答錯了！正確答案是 ${q.options[q.ans]}`}
+                            </div>
+                            <div>💡 <strong>解析：</strong>${q.exp}</div>
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+                                <div class="text-base sm:text-lg font-bold text-slate-900">
+                                    <span class="text-blue-600 mr-1.5">重練 #${idx + 1}</span>${q.q}
+                                </div>
+                                <button onclick="speakSentence(${q.id}, this)" class="speak-btn self-start shrink-0 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded-full px-3 py-1.5 text-xs font-bold transition">
+                                    🔊 朗讀題目
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+                            ${expHtml}
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        /* ==========================================================================
+           7. 初始化頁面
+           ========================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWrongBadge();
+            renderQuiz();
+            renderWrongBook();
+        });
+    </script>
+</body>
+</html>
